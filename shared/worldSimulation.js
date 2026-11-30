@@ -27,10 +27,16 @@ export function createWorldState(actIndex = 0, stats = null, nowMs = Date.now())
     id: e.id,
     x: e.x,
     y: e.y,
-    vx: 68,
+    baseY: e.y,
+    vx: e.kind === 'chaser' ? 102 : e.kind === 'shooter' ? 42 : 68,
     patrolMinX: e.patrolMinX,
     patrolMaxX: e.patrolMaxX,
     affinity: e.affinity,
+    kind: e.kind || 'wisp',
+    flyAmp: e.flyAmp || 0,
+    shootInterval: e.shootInterval || 0,
+    shootTimer: e.shootInterval ? e.shootInterval * 0.7 : 0,
+    phase: (e.x * 0.017) % (Math.PI * 2),
     hp: e.hp,
     maxHp: e.hp,
     alive: true,
@@ -46,6 +52,7 @@ export function createWorldState(actIndex = 0, stats = null, nowMs = Date.now())
       name: level.boss.name,
       thaiName: level.boss.thaiName,
       style: level.boss.style || 'moth',
+      attackPattern: level.boss.attackPattern || 'fan',
       isMiniBoss: Boolean(level.boss.isMiniBoss),
       shieldThresholds: thresholds,
       triggeredShields: [],
@@ -152,7 +159,10 @@ export function serializeWorldTick(world, serverTimeMs = Date.now()) {
       x: Math.round(e.x * 10) / 10,
       y: Math.round(e.y * 10) / 10,
       vx: Math.round(e.vx),
+      kind: e.kind || 'wisp',
+      affinity: e.affinity,
       hp: e.hp,
+      maxHp: e.maxHp,
       alive: e.alive,
       stunTimer: e.stunTimer,
     })),
@@ -469,22 +479,69 @@ function stepBoss(world, level, dt, emit) {
     const targets = ['sola', 'luna'].map((r) => world.playerPositions[r]);
     const target = targets[Math.floor(boss.angle * 10) % targets.length];
     const baseAngle = Math.atan2(target.y - boss.y, target.x - boss.x);
-    const fan = boss.phase === 3 ? [-0.26, 0, 0.26] : [-0.15, 0.15];
     const speed = boss.phase === 3 ? 310 : 255;
 
-    for (const offset of fan) {
-      const a = baseAngle + offset;
-      world.bossProjectiles.push({
-        id: world.nextProjId++,
-        x: boss.x,
-        y: boss.y + 18,
-        vx: Math.cos(a) * speed,
-        vy: Math.sin(a) * speed,
-        radius: 13,
-        life: 3.6,
-      });
+    if (boss.attackPattern === 'spiral') {
+      const count = boss.phase >= 2 ? 6 : 4;
+      for (let i = 0; i < count; i++) {
+        const a = boss.angle * 1.4 + (Math.PI * 2 * i) / count;
+        world.bossProjectiles.push({
+          id: world.nextProjId++,
+          x: boss.x,
+          y: boss.y + 10,
+          vx: Math.cos(a) * (speed * 0.9),
+          vy: Math.sin(a) * (speed * 0.9),
+          radius: 12,
+          life: 3.6,
+        });
+      }
+      emit({ type: 'boss_attack', style: 'spiral', x: boss.x, y: boss.y });
+    } else if (boss.attackPattern === 'cosmic') {
+      const fan = boss.phase === 3 ? [-0.32, -0.14, 0.14, 0.32] : [-0.22, 0, 0.22];
+      for (const offset of fan) {
+        const a = baseAngle + offset;
+        world.bossProjectiles.push({
+          id: world.nextProjId++,
+          x: boss.x,
+          y: boss.y + 18,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed,
+          radius: 13,
+          life: 3.8,
+        });
+      }
+      if (boss.phase >= 2) {
+        // Cosmic star-ring burst
+        for (let i = 0; i < 6; i++) {
+          const a = boss.angle + (Math.PI * 2 * i) / 6;
+          world.bossProjectiles.push({
+            id: world.nextProjId++,
+            x: boss.x,
+            y: boss.y,
+            vx: Math.cos(a) * 215,
+            vy: Math.sin(a) * 215,
+            radius: 11,
+            life: 3.2,
+          });
+        }
+      }
+      emit({ type: 'boss_attack', style: 'cosmic', x: boss.x, y: boss.y });
+    } else {
+      const fan = boss.phase === 3 ? [-0.26, 0, 0.26] : [-0.15, 0.15];
+      for (const offset of fan) {
+        const a = baseAngle + offset;
+        world.bossProjectiles.push({
+          id: world.nextProjId++,
+          x: boss.x,
+          y: boss.y + 18,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed,
+          radius: 13,
+          life: 3.6,
+        });
+      }
+      emit({ type: 'boss_attack', style: 'fan', x: boss.x, y: boss.y });
     }
-    emit({ type: 'boss_attack', style: 'fan', x: boss.x, y: boss.y });
   }
 }
 
@@ -497,13 +554,14 @@ export function stepWorld(world, dt, onEvent) {
     if (onEvent) onEvent(ev);
   };
 
-  // 1. Step patrolling enemies
+  // 1. Step patrolling / swooping / shooting enemies
   for (const enemy of world.enemies) {
     if (!enemy.alive) continue;
     if (enemy.stunTimer > 0) {
       enemy.stunTimer = Math.max(0, enemy.stunTimer - dt);
       continue;
     }
+    enemy.phase = (enemy.phase || 0) + dt * 3.1;
     enemy.x += enemy.vx * dt;
     if (enemy.x <= enemy.patrolMinX) {
       enemy.x = enemy.patrolMinX;
@@ -512,6 +570,53 @@ export function stepWorld(world, dt, onEvent) {
       enemy.x = enemy.patrolMaxX;
       enemy.vx = -Math.abs(enemy.vx);
     }
+    if (enemy.flyAmp > 0) {
+      enemy.y = (enemy.baseY ?? enemy.y) + Math.sin(enemy.phase) * enemy.flyAmp;
+    }
+    if (enemy.kind === 'shooter' && enemy.shootInterval > 0) {
+      enemy.shootTimer = (enemy.shootTimer ?? enemy.shootInterval) - dt;
+      if (enemy.shootTimer <= 0) {
+        enemy.shootTimer = enemy.shootInterval;
+        const targets = ['sola', 'luna']
+          .filter((r) => !world.playersSpirit[r])
+          .map((r) => world.playerPositions[r]);
+        let nearest = null;
+        let bestDist = 480;
+        for (const t of targets) {
+          const d = Math.hypot(t.x - enemy.x, t.y - enemy.y);
+          if (d < bestDist) {
+            bestDist = d;
+            nearest = t;
+          }
+        }
+        if (nearest) {
+          const a = Math.atan2(nearest.y - enemy.y, nearest.x - enemy.x);
+          world.bossProjectiles.push({
+            id: world.nextProjId++,
+            x: enemy.x,
+            y: enemy.y,
+            vx: Math.cos(a) * 235,
+            vy: Math.sin(a) * 235,
+            radius: 10,
+            life: 2.6,
+          });
+        }
+      }
+    }
+  }
+
+  // Step active enemy/boss orbs even on non-boss stages
+  if (!world.boss || !world.boss.alive) {
+    const keptOrbs = [];
+    for (const orb of world.bossProjectiles) {
+      orb.x += orb.vx * dt;
+      orb.y += orb.vy * dt;
+      orb.life -= dt;
+      if (orb.life > 0 && orb.x > -60 && orb.x < level.width + 60 && orb.y > -60 && orb.y < level.height + 60) {
+        keptOrbs.push(orb);
+      }
+    }
+    world.bossProjectiles = keptOrbs;
   }
 
   // 2. Step projectiles and resolve collisions
@@ -649,6 +754,8 @@ export function stepWorld(world, dt, onEvent) {
               type: 'boss_defeated',
               x: boss.x,
               y: boss.y,
+              bossName: boss.thaiName || boss.name,
+              isFinalBoss: world.actIndex === ACTS.length - 1,
               isMiniBoss: Boolean(boss.isMiniBoss),
             });
           } else {

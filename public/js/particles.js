@@ -23,11 +23,19 @@ export class ParticleSystem {
     this.ambient.length = 0;
     const count = Math.min(90, Math.round(level.width / 42));
     const palette =
-      level.biome === 'cavern'
-        ? ['#6EE7FF', '#A78BFA', '#3CE6B5']
-        : level.biome === 'sanctuary'
-          ? ['#FFB347', '#6EE7FF', '#FFE699']
-          : ['#3CE6B5', '#FFB347', '#6EE7FF'];
+      level.biome === 'volcano'
+        ? ['#FF6B2B', '#FFD166', '#FB7185']
+        : level.biome === 'glacier'
+          ? ['#E0F7FF', '#7DD3FC', '#C4B5FD']
+          : level.biome === 'skytemple'
+            ? ['#FDE68A', '#6EE7FF', '#FFFFFF']
+            : level.biome === 'cosmos'
+              ? ['#E879F9', '#38BDF8', '#FDE68A']
+              : level.biome === 'cavern'
+                ? ['#6EE7FF', '#A78BFA', '#3CE6B5']
+                : level.biome === 'sanctuary'
+                  ? ['#FFB347', '#6EE7FF', '#FFE699']
+                  : ['#3CE6B5', '#FFB347', '#6EE7FF'];
 
     for (let i = 0; i < count; i++) {
       this.ambient.push({

@@ -1,5 +1,5 @@
 /**
- * Handcrafted 10-Stage Bioluminescent Co-op Adventure across 5 biomes.
+ * Handcrafted 20-Stage Bioluminescent Co-op Adventure across 9 biomes.
  * Pure standard ES module shared by server and browser client.
  */
 
@@ -13,7 +13,7 @@ export const ACTS = [
     isTutorial: true,
     name: 'Firefly Meadow',
     thaiName: 'ลานฝึกหิ่งห้อย',
-    subtitle: 'ด่าน 1/10 — เรียนรู้พลังแห่งตะวันและจันทรา',
+    subtitle: 'ด่าน 1/20 — เรียนรู้พลังแห่งตะวันและจันทรา',
     biome: 'forest',
     objective: 'ฝึกเดิน กระโดด 2 จังหวะ เผาเถาวัลย์ เสกสะพานแสง และเปิดประตูมิติ',
     stageHints: [
@@ -43,7 +43,7 @@ export const ACTS = [
     ],
     movingPlatforms: [],
     mushrooms: [
-      { id: 'mush-t1', x: 1455, y: 720, r: 28 },
+      { id: 'mush-t1', x: 1535, y: 720, r: 28 },
     ],
     briars: [
       { id: 'briar-t1', x: 820, y: 540, w: 48, h: 180 },
@@ -104,7 +104,7 @@ export const ACTS = [
     stageNumber: 2,
     name: 'Whispering Glade',
     thaiName: 'ป่าหิ่งห้อยกระซิบ',
-    subtitle: 'ด่าน 2/10 — เถาวัลย์เงาและผีเสื้อแสง',
+    subtitle: 'ด่าน 2/20 — เถาวัลย์เงาและผีเสื้อแสง',
     biome: 'forest',
     objective: 'ร่วมมือกันผ่านป่าเรืองแสง กำจัดเงามืด และเปิดประตูสู่น้ำตกหมอก',
     stageHints: [
@@ -137,8 +137,8 @@ export const ACTS = [
     ],
     movingPlatforms: [],
     mushrooms: [
-      { id: 'mush-1', x: 1860, y: 720, r: 28 },
-      { id: 'mush-2', x: 2640, y: 730, r: 28 },
+      { id: 'mush-1', x: 1965, y: 720, r: 28 },
+      { id: 'mush-2', x: 2750, y: 730, r: 28 },
     ],
     briars: [
       { id: 'briar-1', x: 1030, y: 540, w: 48, h: 180 },
@@ -207,7 +207,7 @@ export const ACTS = [
     stageNumber: 3,
     name: 'Misty Cascade Valley',
     thaiName: 'หุบเขาน้ำตกหมอก',
-    subtitle: 'ด่าน 3/10 — หุบเขาน้ำตกและเห็ดสปริงเรืองแสง',
+    subtitle: 'ด่าน 3/20 — หุบเขาน้ำตกและเห็ดสปริงเรืองแสง',
     biome: 'forest',
     objective: 'ไต่ระดับผ่านน้ำตก 3 สายด้วยเห็ดเด้งและสะพานจันทราคู่',
     stageHints: [
@@ -315,7 +315,7 @@ export const ACTS = [
     stageNumber: 4,
     name: 'Aurora Canopy',
     thaiName: 'ยอดไม้แสงเหนือ',
-    subtitle: 'ด่าน 4/10 — แท่นลอยฟ้าใต้แสงอรุณและออโรรา',
+    subtitle: 'ด่าน 4/20 — แท่นลอยฟ้าใต้แสงอรุณและออโรรา',
     biome: 'canopy',
     objective: 'ร่วมเดินทางบนแท่นลอยฟ้าเหนือยอดไม้ยักษ์ และสลับพลังเปิดทาง',
     stageHints: [
@@ -350,7 +350,7 @@ export const ACTS = [
     ],
     mushrooms: [
       { id: 'mush-s4-1', x: 1715, y: 680, r: 28 },
-      { id: 'mush-s4-2', x: 2960, y: 650, r: 28 },
+      { id: 'mush-s4-2', x: 3055, y: 650, r: 28 },
     ],
     briars: [
       { id: 'briar-s4-1', x: 1955, y: 500, w: 48, h: 180 },
@@ -421,7 +421,7 @@ export const ACTS = [
     stageNumber: 5,
     name: 'Solar Wind Spire',
     thaiName: 'หอคอยลมสุริยะ',
-    subtitle: 'ด่าน 5/10 — พิชิตวิญญาณวายุเงา (มินิบอสกลางทาง)',
+    subtitle: 'ด่าน 5/20 — พิชิตวิญญาณวายุเงา (มินิบอสกลางทาง)',
     biome: 'canopy',
     objective: 'ปราบมินิบอส "วิญญาณวายุเงา" เพื่อปลดล็อกประตูมิติสู่ถ้ำน้ำตกผลึก',
     stageHints: [
@@ -441,16 +441,17 @@ export const ACTS = [
     ],
     platforms: [
       { id: 's5-floor', x: 0, y: 780, w: 1800, h: 170, kind: 'moss' },
-      { id: 's5-left-low', x: 180, y: 665, w: 230, h: 28, kind: 'moss' },
-      { id: 's5-right-low', x: 1390, y: 665, w: 230, h: 28, kind: 'moss' },
+      { id: 's5-left-low', x: 180, y: 660, w: 230, h: 28, kind: 'moss' },
+      { id: 's5-right-low', x: 1390, y: 660, w: 230, h: 28, kind: 'moss' },
       { id: 's5-left-high', x: 370, y: 490, w: 230, h: 28, kind: 'moss' },
       { id: 's5-right-high', x: 1200, y: 490, w: 230, h: 28, kind: 'moss' },
-      { id: 's5-center', x: 750, y: 585, w: 300, h: 28, kind: 'stone' },
+      { id: 's5-center', x: 750, y: 590, w: 300, h: 28, kind: 'stone' },
     ],
     movingPlatforms: [],
     mushrooms: [
-      { id: 'mush-s5-1', x: 115, y: 780, r: 28 },
-      { id: 'mush-s5-2', x: 1685, y: 780, r: 28 },
+      { id: 'mush-s5-1', x: 455, y: 780, r: 28 },
+      { id: 'mush-s5-2', x: 1345, y: 780, r: 28 },
+      { id: 'mush-s5-3', x: 790, y: 780, r: 28 },
     ],
     briars: [],
     totems: [
@@ -482,7 +483,7 @@ export const ACTS = [
       name: 'Solstice Wraith',
       thaiName: 'วิญญาณวายุเงา — มินิบอสหอคอยลม',
       x: 900,
-      y: 295,
+      y: 325,
       maxHp: 210,
       style: 'wraith',
       isMiniBoss: true,
@@ -509,7 +510,7 @@ export const ACTS = [
     stageNumber: 6,
     name: 'Crystal Falls Cavern',
     thaiName: 'ถ้ำน้ำตกผลึก',
-    subtitle: 'ด่าน 6/10 — สะพานแห่งวิญญาณและลิฟต์คริสตัล',
+    subtitle: 'ด่าน 6/20 — สะพานแห่งวิญญาณและลิฟต์คริสตัล',
     biome: 'cavern',
     objective: 'ฝ่าถ้ำผลึกเรืองแสง ใช้ลิฟต์คริสตัล และเปิดประตูสู่เขาวงกตสะท้อนแสง',
     stageHints: [
@@ -546,8 +547,8 @@ export const ACTS = [
       { id: 'mp-2', x: 2395, y: 650, w: 145, h: 26, dx: 0, dy: -115, speed: 1.15, phase: 0.9 },
     ],
     mushrooms: [
-      { id: 'mush-3', x: 2785, y: 540, r: 28 },
-      { id: 'mush-4', x: 3455, y: 620, r: 28 },
+      { id: 'mush-3', x: 2825, y: 540, r: 28 },
+      { id: 'mush-4', x: 3430, y: 620, r: 28 },
     ],
     briars: [
       { id: 'briar-2', x: 2030, y: 560, w: 48, h: 180 },
@@ -622,7 +623,7 @@ export const ACTS = [
     stageNumber: 7,
     name: 'Prism Mirror Grotto',
     thaiName: 'เขาวงกตสะท้อนแสง',
-    subtitle: 'ด่าน 7/10 — ถ้ำแยกชั้นและการประสานพลังข้ามระดับ',
+    subtitle: 'ด่าน 7/20 — ถ้ำแยกชั้นและการประสานพลังข้ามระดับ',
     biome: 'cavern',
     objective: 'แยกหน้าที่กันระหว่างชั้นบนและชั้นล่าง เพื่อปลดทางผ่านเขาวงกต',
     stageHints: [
@@ -658,9 +659,9 @@ export const ACTS = [
       { id: 'mp-s7-1', x: 2955, y: 660, w: 145, h: 26, dx: 0, dy: -105, speed: 1.15, phase: 0.4 },
     ],
     mushrooms: [
-      { id: 'mush-s7-1', x: 585, y: 790, r: 28 },
+      { id: 'mush-s7-1', x: 615, y: 790, r: 28 },
       { id: 'mush-s7-2', x: 1320, y: 760, r: 28 },
-      { id: 'mush-s7-3', x: 3350, y: 590, r: 28 },
+      { id: 'mush-s7-3', x: 3325, y: 590, r: 28 },
     ],
     briars: [
       { id: 'briar-s7-1', x: 1525, y: 595, w: 48, h: 165 },
@@ -735,7 +736,7 @@ export const ACTS = [
     stageNumber: 8,
     name: 'Moonlit Ruin Chasm',
     thaiName: 'ซากวิหารจันทรา',
-    subtitle: 'ด่าน 8/10 — ซากโบราณสถานท่ามกลางห้วงรัตติกาล',
+    subtitle: 'ด่าน 8/20 — ซากโบราณสถานท่ามกลางห้วงรัตติกาล',
     biome: 'abyss',
     objective: 'ผสานจังหวะข้ามซากวิหารลอยฟ้า กำจัดผู้เฝ้าเงามืดทั้ง 5 ตน',
     stageHints: [
@@ -771,7 +772,7 @@ export const ACTS = [
     ],
     mushrooms: [
       { id: 'mush-s8-1', x: 2320, y: 720, r: 28 },
-      { id: 'mush-s8-2', x: 3360, y: 660, r: 28 },
+      { id: 'mush-s8-2', x: 3355, y: 660, r: 28 },
     ],
     briars: [
       { id: 'briar-s8-1', x: 1315, y: 560, w: 48, h: 180 },
@@ -823,7 +824,7 @@ export const ACTS = [
       { id: 's8-e2', x: 1180, y: 690, patrolMinX: 1060, patrolMaxX: 1280, affinity: 'lunar', hp: 58 },
       { id: 's8-e3', x: 1530, y: 690, patrolMinX: 1410, patrolMaxX: 1680, affinity: 'solar', hp: 60 },
       { id: 's8-e4', x: 2560, y: 670, patrolMinX: 2350, patrolMaxX: 2740, affinity: 'lunar', hp: 62 },
-      { id: 's8-e5', x: 3310, y: 610, patrolMinX: 3210, patrolMaxX: 3425, affinity: 'solar', hp: 62 },
+      { id: 's8-e5', x: 3240, y: 610, patrolMinX: 3195, patrolMaxX: 3305, affinity: 'solar', hp: 62 },
     ],
     portal: {
       x: 3680,
@@ -845,7 +846,7 @@ export const ACTS = [
     stageNumber: 9,
     name: 'Eclipse Causeway',
     thaiName: 'ทางเดินแห่งสุริยุปราคา',
-    subtitle: 'ด่าน 9/10 — บททดสอบสุดท้ายก่อนเข้าสู่วิหารบอส',
+    subtitle: 'ด่าน 9/20 — บททดสอบสุดท้ายก่อนเข้าสู่วิหารบอส',
     biome: 'abyss',
     objective: 'ร่วมมือปลดผนึก 3 เสา (ตะวัน 2 + จันทรา 1) เปิดมหาประตูสู่วิหารสุริยุปราคา',
     stageHints: [
@@ -883,6 +884,7 @@ export const ACTS = [
     mushrooms: [
       { id: 'mush-s9-1', x: 1495, y: 750, r: 28 },
       { id: 'mush-s9-2', x: 3350, y: 650, r: 28 },
+      { id: 'mush-s9-3', x: 3145, y: 650, r: 28 },
     ],
     briars: [
       { id: 'briar-s9-1', x: 485, y: 610, w: 48, h: 180 },
@@ -960,9 +962,9 @@ export const ACTS = [
     stageNumber: 10,
     name: 'Sanctuary of Eclipse',
     thaiName: 'วิหารสุริยุปราคา',
-    subtitle: 'ด่าน 10/10 — ศึกร่วมใจพิชิตอัมบรา นอคทิส',
+    subtitle: 'ด่าน 10/20 — บอสใหญ่ครึ่งแรก อัมบรา นอคทิส',
     biome: 'sanctuary',
-    objective: 'ร่วมใจปราบบอสใหญ่ "อัมบรา นอคทิส" คืนแสงสว่างแก่ผืนป่า!',
+    objective: 'ร่วมใจปราบบอส "อัมบรา นอคทิส" เพื่อเปิดประตูสู่อาณาจักรอัคคีในด่าน 11!',
     stageHints: [
       'สีแกนกลางของบอสบอกจุดอ่อน: สีทองแพ้ SOLA, สีฟ้าแพ้ LUNA (ยิงตรงธาตุแรงขึ้น 1.45x)',
       'บอสจะกางเกราะสุริยุปราคา 2 ครั้ง (เลือด 66% และ 33%): ให้ SOLA จุดเสาซ้าย และ LUNA จุดผลึกขวาพร้อมกัน!',
@@ -980,16 +982,17 @@ export const ACTS = [
     ],
     platforms: [
       { id: 's_floor', x: 0, y: 780, w: 1700, h: 170, kind: 'sanctuary' },
-      { id: 's_left_low', x: 160, y: 670, w: 240, h: 28, kind: 'sanctuary' },
-      { id: 's_right_low', x: 1300, y: 670, w: 240, h: 28, kind: 'sanctuary' },
+      { id: 's_left_low', x: 160, y: 660, w: 240, h: 28, kind: 'sanctuary' },
+      { id: 's_right_low', x: 1300, y: 660, w: 240, h: 28, kind: 'sanctuary' },
       { id: 's_left_high', x: 340, y: 490, w: 240, h: 28, kind: 'sanctuary' },
       { id: 's_right_high', x: 1120, y: 490, w: 240, h: 28, kind: 'sanctuary' },
-      { id: 's_center', x: 710, y: 575, w: 280, h: 28, kind: 'sanctuary' },
+      { id: 's_center', x: 710, y: 590, w: 280, h: 28, kind: 'sanctuary' },
     ],
     movingPlatforms: [],
     mushrooms: [
-      { id: 'mush-5', x: 110, y: 780, r: 28 },
-      { id: 'mush-6', x: 1590, y: 780, r: 28 },
+      { id: 'mush-5', x: 450, y: 780, r: 28 },
+      { id: 'mush-6', x: 1250, y: 780, r: 28 },
+      { id: 'mush-7', x: 755, y: 780, r: 28 },
     ],
     briars: [],
     totems: [
@@ -1021,7 +1024,7 @@ export const ACTS = [
       name: 'Umbra Noctis',
       thaiName: 'อัมบรา นอคทิส — ผู้พิทักษ์สุริยุปราคา',
       x: 850,
-      y: 290,
+      y: 325,
       maxHp: 340,
       style: 'moth',
       isMiniBoss: false,
@@ -1039,6 +1042,1091 @@ export const ACTS = [
       { x: 700, text: 'เมื่อบอสกางเกราะสุริยุปราคา ให้จุดทั้งเสาตะวัน (ซ้าย) และผลึกจันทรา (ขวา) พร้อมกัน!' },
     ],
   },
+
+  // =========================================================================
+  // STAGE 11 (ACT 10): CINDER CALDERA (Biome: volcano)
+  // New Mechanics: Lava Hazards, Spikes, Wind Updrafts
+  // =========================================================================
+  {
+    id: 10,
+    stageNumber: 11,
+    name: 'Cinder Caldera',
+    thaiName: 'ปล่องอัคคีสุริยะ',
+    subtitle: 'ด่าน 11/20 — ลมร้อนพัดขึ้นและทะเลลาวาเดือด',
+    biome: 'volcano',
+    objective: 'อาศัยกระแสลมร้อนลอยตัวข้ามทะเลลาวา เผาเถาวัลย์ และเปิดประตูสู่โรงหลอมเพลิง',
+    stageHints: [
+      'กระแสลมร้อนสีทอง-มรกตจะพัดตัวคุณลอยขึ้นสูงและรีเซ็ต Double Jump กลางอากาศ!',
+      'ระวังบ่อลาวาด้านล่างและหนามอัคคีบนแท่นหิน หากโดนหนามจะเสียเลือด 1 ดวง',
+      'หน้าประตูท้ายด่านมีทั้งเห็ดเด้งและกระแสลมช่วยให้ LUNA ขึ้นไปจุดผลึกชั้นบนได้ง่าย',
+    ],
+    width: 3700,
+    height: 1000,
+    spawns: {
+      sola: { x: 120, y: 730 },
+      luna: { x: 210, y: 730 },
+    },
+    waterfalls: [],
+    platforms: [
+      { id: 's11-p0', x: 0, y: 780, w: 560, h: 220, kind: 'stone' },
+      { id: 's11-p1', x: 860, y: 690, w: 640, h: 310, kind: 'stone' },
+      { id: 's11-p1-hi', x: 960, y: 500, w: 220, h: 28, kind: 'stone' },
+      { id: 's11-p2', x: 1840, y: 720, w: 740, h: 280, kind: 'stone' },
+      { id: 's11-arch', x: 2070, y: 0, w: 165, h: 540, kind: 'stone' },
+      { id: 's11-p3', x: 2920, y: 640, w: 780, h: 360, kind: 'stone' },
+      { id: 's11-p3-mid', x: 2970, y: 540, w: 115, h: 26, kind: 'stone' },
+      { id: 's11-p3-hi', x: 3060, y: 445, w: 210, h: 28, kind: 'stone' },
+      { id: 's11-gate-pillar', x: 3340, y: 0, w: 140, h: 430, kind: 'stone' },
+    ],
+    movingPlatforms: [],
+    windZones: [
+      { id: 'w-s11-1', x: 610, y: 420, w: 190, h: 520, forceY: -1950, forceX: 90 },
+      { id: 'w-s11-2', x: 2640, y: 380, w: 210, h: 560, forceY: -2050, forceX: 100 },
+    ],
+    mushrooms: [
+      { id: 'mush-s11-1', x: 1030, y: 690, r: 28 },
+      { id: 'mush-s11-2', x: 3165, y: 640, r: 28 },
+    ],
+    briars: [
+      { id: 'briar-s11-1', x: 2130, y: 540, w: 48, h: 180 },
+    ],
+    totems: [
+      { id: 'totem-s11-moon1', kind: 'lunar', x: 1440, y: 628, linksTo: 'bridge-s11-1' },
+      { id: 'totem-s11-sun-bless', kind: 'solar', x: 1070, y: 442, linksTo: 'blessing' },
+      { id: 'totem-s11-sun1', kind: 'solar', x: 3250, y: 582, linksTo: 'gate-s11' },
+      { id: 'totem-s11-moon2', kind: 'lunar', x: 3165, y: 385, linksTo: 'gate-s11' },
+    ],
+    bridges: [
+      { id: 'bridge-s11-1', x: 1490, y: 705, w: 360, h: 24, requiresTotemId: 'totem-s11-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s11',
+        x: 3385,
+        y: 430,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s11-sun1', 'totem-s11-moon2'],
+      },
+    ],
+    hazards: [
+      { id: 'lava-s11', x: -200, y: 920, w: 4100, h: 120, kind: 'lava' },
+      { id: 'spike-s11-1', x: 1210, y: 672, w: 72, h: 18, kind: 'spikes' },
+      { id: 'spike-s11-2', x: 2350, y: 702, w: 72, h: 18, kind: 'spikes' },
+    ],
+    shards: [
+      { id: 's11-s1', x: 360, y: 730 },
+      { id: 's11-s2', x: 705, y: 560 },
+      { id: 's11-s3', x: 1020, y: 450 },
+      { id: 's11-s4', x: 1120, y: 450 },
+      { id: 's11-s5', x: 1620, y: 655 },
+      { id: 's11-s6', x: 1740, y: 655 },
+      { id: 's11-s7', x: 1960, y: 670 },
+      { id: 's11-s8', x: 2480, y: 670 },
+      { id: 's11-s9', x: 2745, y: 500 },
+      { id: 's11-s10', x: 3115, y: 395 },
+      { id: 's11-s11', x: 3215, y: 395 },
+      { id: 's11-s12', x: 3530, y: 590 },
+    ],
+    checkpoints: [
+      { id: 's11-cp1', x: 910, y: 690 },
+      { id: 's11-cp2', x: 1900, y: 720 },
+    ],
+    enemies: [
+      { id: 's11-e1', x: 1340, y: 640, patrolMinX: 1295, patrolMaxX: 1410, affinity: 'lunar', hp: 62 },
+      { id: 's11-e2', x: 2470, y: 670, patrolMinX: 2435, patrolMaxX: 2555, affinity: 'solar', hp: 64, kind: 'chaser', flyAmp: 18 },
+    ],
+    portal: {
+      x: 3600,
+      y: 570,
+      requiresGateId: 'gate-s11',
+    },
+    hints: [
+      { x: 460, text: 'กระโดดเข้าสู่กระแสลมร้อนเพื่อลอยตัวข้ามทะเลลาวา!' },
+      { x: 1980, text: 'SOLA เผาเถาวัลย์และกระโดดข้ามหนามลาวาด้านหน้า' },
+      { x: 2950, text: 'เหยียบเห็ดขึ้นชั้นบนจุดผลึกจันทรา เปิดประตูสู่โรงหลอมเพลิง!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 12 (ACT 11): MAGMA FORGE STEPS (Biome: volcano)
+  // New Mechanics: Phase Platforms (Sun/Moon), Timed Pulse Laser, Shooter Enemies
+  // =========================================================================
+  {
+    id: 11,
+    stageNumber: 12,
+    name: 'Magma Forge Steps',
+    thaiName: 'โรงหลอมเพลิงบรรพกาล',
+    subtitle: 'ด่าน 12/20 — แท่นสลับจังหวะสุริยัน-จันทราและลำแสงเพลิง',
+    biome: 'volcano',
+    objective: 'จับจังหวะกระโดดข้ามแท่นสลับเฟสทอง-ฟ้า หลบลำแสงเลเซอร์ และปลดประตูมิติ',
+    stageHints: [
+      'แท่นสีทอง (ตะวัน) และสีฟ้า (จันทรา) จะสลับกันปรากฏและจางหายเป็นจังหวะ ดูการกะพริบก่อนกระโดด!',
+      'ลำแสงเลเซอร์สีแดงจะยิงเป็นจังหวะ รอให้ลำแสงดับแล้วค่อยวิ่งผ่าน',
+      'ภูตป้อมปืน (Shooter) จะยิงลูกพลังเป็นช่วงๆ ให้ LUNA แช่แข็งหรือรีบยิงธาตุแพ้ทางใส่!',
+    ],
+    width: 3800,
+    height: 1020,
+    spawns: {
+      sola: { x: 120, y: 730 },
+      luna: { x: 210, y: 730 },
+    },
+    waterfalls: [],
+    platforms: [
+      { id: 's12-p0', x: 0, y: 780, w: 500, h: 240, kind: 'stone' },
+      { id: 's12-p1', x: 1160, y: 730, w: 640, h: 290, kind: 'stone' },
+      { id: 's12-p1-hi', x: 1320, y: 540, w: 220, h: 28, kind: 'stone' },
+      { id: 's12-p2', x: 2140, y: 700, w: 680, h: 320, kind: 'stone' },
+      { id: 's12-arch', x: 2360, y: 0, w: 160, h: 520, kind: 'stone' },
+      { id: 's12-p3', x: 3120, y: 640, w: 680, h: 380, kind: 'stone' },
+      { id: 's12-p3-hi', x: 3190, y: 450, w: 220, h: 28, kind: 'stone' },
+      { id: 's12-gate-pillar', x: 3450, y: 0, w: 140, h: 430, kind: 'stone' },
+    ],
+    phasePlatforms: [
+      { id: 'pp-s12-1', x: 560, y: 750, w: 155, h: 26, phase: 'solar', period: 4.8 },
+      { id: 'pp-s12-2', x: 760, y: 735, w: 155, h: 26, phase: 'lunar', period: 4.8 },
+      { id: 'pp-s12-3', x: 960, y: 730, w: 155, h: 26, phase: 'solar', period: 4.8 },
+      { id: 'pp-s12-4', x: 2875, y: 670, w: 185, h: 26, phase: 'lunar', period: 4.8 },
+    ],
+    movingPlatforms: [],
+    windZones: [
+      { id: 'w-s12-1', x: 1875, y: 430, w: 190, h: 500, forceY: -1950, forceX: 60 },
+    ],
+    mushrooms: [
+      { id: 'mush-s12-1', x: 1390, y: 730, r: 28 },
+      { id: 'mush-s12-2', x: 3290, y: 640, r: 28 },
+    ],
+    briars: [
+      { id: 'briar-s12-1', x: 2415, y: 520, w: 48, h: 180 },
+    ],
+    totems: [
+      { id: 'totem-s12-moon1', kind: 'lunar', x: 1740, y: 668, linksTo: 'bridge-s12-1' },
+      { id: 'totem-s12-sun-bless', kind: 'solar', x: 1430, y: 482, linksTo: 'blessing' },
+      { id: 'totem-s12-sun1', kind: 'solar', x: 3370, y: 582, linksTo: 'gate-s12' },
+      { id: 'totem-s12-moon2', kind: 'lunar', x: 3300, y: 390, linksTo: 'gate-s12' },
+    ],
+    bridges: [
+      { id: 'bridge-s12-1', x: 1790, y: 715, w: 360, h: 24, requiresTotemId: 'totem-s12-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s12',
+        x: 3495,
+        y: 430,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s12-sun1', 'totem-s12-moon2'],
+      },
+    ],
+    hazards: [
+      { id: 'lava-s12', x: -200, y: 940, w: 4200, h: 120, kind: 'lava' },
+      { id: 'beam-s12-1', x: 1580, y: 520, w: 22, h: 210, kind: 'pulseBeam', period: 3.8, offset: 0, activeRatio: 0.42 },
+      { id: 'beam-s12-2', x: 2630, y: 490, w: 22, h: 210, kind: 'pulseBeam', period: 3.8, offset: 1.6, activeRatio: 0.42 },
+    ],
+    shards: [
+      { id: 's12-s1', x: 310, y: 730 },
+      { id: 's12-s2', x: 635, y: 695 },
+      { id: 's12-s3', x: 835, y: 680 },
+      { id: 's12-s4', x: 1035, y: 675 },
+      { id: 's12-s5', x: 1380, y: 490 },
+      { id: 's12-s6', x: 1480, y: 490 },
+      { id: 's12-s7', x: 1965, y: 600 },
+      { id: 's12-s8', x: 2255, y: 650 },
+      { id: 's12-s9', x: 2730, y: 650 },
+      { id: 's12-s10', x: 2965, y: 615 },
+      { id: 's12-s11', x: 3250, y: 400 },
+      { id: 's12-s12', x: 3350, y: 400 },
+      { id: 's12-s13', x: 3630, y: 590 },
+    ],
+    checkpoints: [
+      { id: 's12-cp1', x: 1215, y: 730 },
+      { id: 's12-cp2', x: 2200, y: 700 },
+    ],
+    enemies: [
+      { id: 's12-e1', x: 1670, y: 680, patrolMinX: 1625, patrolMaxX: 1740, affinity: 'solar', hp: 64, kind: 'shooter', shootInterval: 2.8 },
+      { id: 's12-e2', x: 2735, y: 650, patrolMinX: 2675, patrolMaxX: 2795, affinity: 'lunar', hp: 66, kind: 'shooter', shootInterval: 2.6 },
+    ],
+    portal: {
+      x: 3705,
+      y: 570,
+      requiresGateId: 'gate-s12',
+    },
+    hints: [
+      { x: 430, text: 'แท่นสีทอง-สีฟ้าจะสลับกันติด-ดับเป็นจังหวะ รอดูสัญญาณกะพริบแล้วก้าวข้าม!' },
+      { x: 1490, text: 'รอให้ลำแสงเลเซอร์สีแดงดับก่อนค่อยวิ่งผ่าน ระวังภูตยิงลูกพลังด้วย!' },
+      { x: 3140, text: 'เหยียบเห็ดขึ้นไปจุดผลึกสีฟ้าด้านบน และให้ SOLA จุดเสาด้านล่าง' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 13 (ACT 12): FROSTMIRROR RIDGE (Biome: glacier)
+  // New Mechanics: Slippery Ice Platforms + High-Altitude Winds
+  // =========================================================================
+  {
+    id: 12,
+    stageNumber: 13,
+    name: 'Frostmirror Ridge',
+    thaiName: 'สันเขากระจกน้ำแข็ง',
+    subtitle: 'ด่าน 13/20 — ลานน้ำแข็งลื่นและสายลมเหมันต์',
+    biome: 'glacier',
+    objective: 'ทรงตัวบนลานน้ำแข็งลื่น ผสานสะพานแสงกับแท่นลอย เพื่อมุ่งสู่ถ้ำวาร์ปผลึก',
+    stageHints: [
+      'พื้นน้ำแข็งสีฟ้าใสจะลื่นไถลเวลาเบรก ควรกดถอยเล็กน้อยเพื่อหยุดก่อนถึงขอบเหว!',
+      'กระโดดบนน้ำแข็งยังคงใช้ Double Jump และเห็ดเด้งได้ตามปกติ',
+      'ศัตรูน้ำแข็งเคลื่อนที่เร็ว ให้ SOLA ยิงเปลวตะวันใส่แกนสีทองเพื่อกำจัดให้ไว',
+    ],
+    width: 3800,
+    height: 1020,
+    spawns: {
+      sola: { x: 120, y: 730 },
+      luna: { x: 210, y: 730 },
+    },
+    waterfalls: [
+      { id: 's13-wf1', x: 650, y: 70, w: 185, h: 950 },
+      { id: 's13-wf2', x: 2560, y: 70, w: 195, h: 950 },
+    ],
+    platforms: [
+      { id: 's13-p0', x: 0, y: 780, w: 580, h: 240, kind: 'ice' },
+      { id: 's13-p1', x: 960, y: 730, w: 720, h: 290, kind: 'ice' },
+      { id: 's13-p1-hi', x: 1120, y: 535, w: 230, h: 28, kind: 'ice' },
+      { id: 's13-p2', x: 2010, y: 680, w: 520, h: 340, kind: 'ice' },
+      { id: 's13-arch', x: 2160, y: 0, w: 155, h: 500, kind: 'stone' },
+      { id: 's13-p3', x: 2900, y: 630, w: 900, h: 390, kind: 'ice' },
+      { id: 's13-p3-mid', x: 3030, y: 535, w: 120, h: 26, kind: 'ice' },
+      { id: 's13-p3-hi', x: 3160, y: 440, w: 220, h: 28, kind: 'ice' },
+      { id: 's13-gate-pillar', x: 3455, y: 0, w: 140, h: 420, kind: 'stone' },
+    ],
+    movingPlatforms: [
+      { id: 'mp-s13-1', x: 730, y: 755, w: 150, h: 26, dx: 105, dy: 0, speed: 1.05, phase: 0 },
+      { id: 'mp-s13-2', x: 2655, y: 655, w: 150, h: 26, dx: 110, dy: 0, speed: 1.15, phase: 1.2 },
+    ],
+    phasePlatforms: [
+      { id: 'pp-s13-1', x: 1750, y: 705, w: 185, h: 26, phase: 'lunar', period: 4.5 },
+    ],
+    windZones: [
+      { id: 'w-s13-1', x: 1765, y: 430, w: 160, h: 460, forceY: -1850, forceX: 40 },
+    ],
+    mushrooms: [
+      { id: 'mush-s13-1', x: 1185, y: 730, r: 28 },
+      { id: 'mush-s13-2', x: 3260, y: 630, r: 28 },
+    ],
+    briars: [
+      { id: 'briar-s13-1', x: 2215, y: 500, w: 48, h: 180 },
+    ],
+    totems: [
+      { id: 'totem-s13-moon1', kind: 'lunar', x: 1620, y: 668, linksTo: 'bridge-s13-1' },
+      { id: 'totem-s13-sun-bless', kind: 'solar', x: 1235, y: 477, linksTo: 'blessing' },
+      { id: 'totem-s13-sun1', kind: 'solar', x: 3365, y: 572, linksTo: 'gate-s13' },
+      { id: 'totem-s13-moon2', kind: 'lunar', x: 3270, y: 380, linksTo: 'gate-s13' },
+    ],
+    bridges: [
+      { id: 'bridge-s13-1', x: 1670, y: 705, w: 350, h: 24, requiresTotemId: 'totem-s13-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s13',
+        x: 3500,
+        y: 420,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s13-sun1', 'totem-s13-moon2'],
+      },
+    ],
+    hazards: [
+      { id: 'abyss-s13', x: -200, y: 980, w: 4200, h: 120, kind: 'abyss' },
+      { id: 'spike-s13-1', x: 1410, y: 712, w: 72, h: 18, kind: 'spikes' },
+      { id: 'spike-s13-2', x: 2970, y: 612, w: 64, h: 18, kind: 'spikes' },
+    ],
+    shards: [
+      { id: 's13-s1', x: 340, y: 730 },
+      { id: 's13-s2', x: 750, y: 685 },
+      { id: 's13-s3', x: 1185, y: 485 },
+      { id: 's13-s4', x: 1295, y: 485 },
+      { id: 's13-s5', x: 1840, y: 620 },
+      { id: 's13-s6', x: 2100, y: 630 },
+      { id: 's13-s7', x: 2410, y: 630 },
+      { id: 's13-s8', x: 2680, y: 585 },
+      { id: 's13-s9', x: 3080, y: 485 },
+      { id: 's13-s10', x: 3220, y: 390 },
+      { id: 's13-s11', x: 3325, y: 390 },
+      { id: 's13-s12', x: 3630, y: 580 },
+    ],
+    checkpoints: [
+      { id: 's13-cp1', x: 1020, y: 730 },
+      { id: 's13-cp2', x: 2060, y: 680 },
+    ],
+    enemies: [
+      { id: 's13-e1', x: 1520, y: 680, patrolMinX: 1495, patrolMaxX: 1610, affinity: 'solar', hp: 66, kind: 'chaser', flyAmp: 14 },
+      { id: 's13-e2', x: 2410, y: 630, patrolMinX: 2330, patrolMaxX: 2495, affinity: 'lunar', hp: 68 },
+      { id: 's13-e3', x: 3110, y: 580, patrolMinX: 3055, patrolMaxX: 3195, affinity: 'solar', hp: 68, kind: 'shooter', shootInterval: 2.7 },
+    ],
+    portal: {
+      x: 3710,
+      y: 560,
+      requiresGateId: 'gate-s13',
+    },
+    hints: [
+      { x: 280, text: 'พื้นน้ำแข็งลื่นกว่าปกติ! ระวังไถลตกขอบเหวและคุมจังหวะตอนลงจอด' },
+      { x: 1580, text: 'LUNA จุดผลึกสีฟ้าเปิดสะพานแสง หรือใช้ลมเย็นลอยตัวข้ามไปก็ได้!' },
+      { x: 3060, text: 'เหยียบเห็ดขึ้นชั้นบนจุดผลึกจันทรา เปิดทางสู่ถ้ำวาร์ปผลึก' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 14 (ACT 13): CRYSTAL WARP CAVERN (Biome: glacier)
+  // New Mechanics: Paired Teleporter Portals!
+  // =========================================================================
+  {
+    id: 13,
+    stageNumber: 14,
+    name: 'Crystal Warp Cavern',
+    thaiName: 'ถ้ำวาร์ปผลึกเหมันต์',
+    subtitle: 'ด่าน 14/20 — วงแหวนวาร์ปทะลุมิติและปริศนาข้ามฟาก',
+    biome: 'glacier',
+    objective: 'ใช้วงแหวนวาร์ปสีรุ้งทะลุมิติขึ้นชั้นลับ จุดผลึกปลดสะพานและเปิดมหาประตู',
+    stageHints: [
+      'เดินเข้าไปในวงแหวนวาร์ปเรืองแสงเพื่อเคลื่อนย้ายข้ามไปยังวงแหวนคู่สีเดียวกันทันที!',
+      'ห้องชั้นบนมีผลึกจันทราที่เปิดสะพานให้คู่หูเดินต่อด้านล่าง ต้องช่วยกันสลับทาง',
+      'หน้าประตูท้ายด่านสามารถวาร์ปขึ้นหอคอยสูงได้โดยตรง หรือใช้เห็ดเด้งขึ้นไปก็ได้!',
+    ],
+    width: 3750,
+    height: 1020,
+    spawns: {
+      sola: { x: 120, y: 740 },
+      luna: { x: 210, y: 740 },
+    },
+    waterfalls: [
+      { id: 's14-wf1', x: 960, y: 70, w: 210, h: 950 },
+      { id: 's14-wf2', x: 2210, y: 70, w: 205, h: 950 },
+    ],
+    platforms: [
+      { id: 's14-p0', x: 0, y: 790, w: 860, h: 230, kind: 'ice' },
+      { id: 's14-vault1', x: 340, y: 450, w: 460, h: 28, kind: 'crystal' },
+      { id: 's14-p1', x: 1220, y: 750, w: 920, h: 270, kind: 'ice' },
+      { id: 's14-arch1', x: 1520, y: 0, w: 165, h: 570, kind: 'stone' },
+      { id: 's14-p1-hi', x: 1750, y: 560, w: 260, h: 28, kind: 'crystal' },
+      { id: 's14-p2', x: 2470, y: 690, w: 1280, h: 330, kind: 'ice' },
+      { id: 's14-p2-hi-left', x: 2840, y: 495, w: 210, h: 28, kind: 'crystal' },
+      { id: 's14-p2-hi-right', x: 3110, y: 465, w: 220, h: 28, kind: 'crystal' },
+      { id: 's14-gate-pillar', x: 3425, y: 0, w: 140, h: 480, kind: 'stone' },
+    ],
+    teleporters: [
+      { id: 'tp-s14-1', ax: 300, ay: 745, bx: 420, by: 405, color: '#38BDF8' },
+      { id: 'tp-s14-2', ax: 2680, ay: 645, bx: 2945, by: 450, color: '#F472B6' },
+    ],
+    movingPlatforms: [],
+    mushrooms: [
+      { id: 'mush-s14-1', x: 1840, y: 750, r: 28 },
+      { id: 'mush-s14-2', x: 3220, y: 690, r: 28 },
+    ],
+    briars: [
+      { id: 'briar-s14-1', x: 1580, y: 570, w: 48, h: 180 },
+    ],
+    totems: [
+      { id: 'totem-s14-moon1', kind: 'lunar', x: 710, y: 390, linksTo: 'bridge-s14-1' },
+      { id: 'totem-s14-moon2', kind: 'lunar', x: 2080, y: 688, linksTo: 'bridge-s14-2' },
+      { id: 'totem-s14-sun-bless', kind: 'solar', x: 1880, y: 502, linksTo: 'blessing' },
+      { id: 'totem-s14-sun1', kind: 'solar', x: 2945, y: 437, linksTo: 'gate-s14' },
+      { id: 'totem-s14-moon3', kind: 'lunar', x: 3220, y: 405, linksTo: 'gate-s14' },
+    ],
+    bridges: [
+      { id: 'bridge-s14-1', x: 850, y: 765, w: 380, h: 24, requiresTotemId: 'totem-s14-moon1' },
+      { id: 'bridge-s14-2', x: 2130, y: 720, w: 350, h: 24, requiresTotemId: 'totem-s14-moon2' },
+    ],
+    gates: [
+      {
+        id: 'gate-s14',
+        x: 3470,
+        y: 480,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s14-sun1', 'totem-s14-moon3'],
+      },
+    ],
+    hazards: [
+      { id: 'abyss-s14', x: -200, y: 985, w: 4150, h: 120, kind: 'abyss' },
+      { id: 'beam-s14-1', x: 1360, y: 540, w: 22, h: 210, kind: 'pulseBeam', period: 3.6, offset: 0.4, activeRatio: 0.4 },
+    ],
+    shards: [
+      { id: 's14-s1', x: 520, y: 400 },
+      { id: 's14-s2', x: 620, y: 400 },
+      { id: 's14-s3', x: 1000, y: 715 },
+      { id: 's14-s4', x: 1120, y: 715 },
+      { id: 's14-s5', x: 1450, y: 700 },
+      { id: 's14-s6', x: 1820, y: 510 },
+      { id: 's14-s7', x: 1940, y: 510 },
+      { id: 's14-s8', x: 2260, y: 670 },
+      { id: 's14-s9', x: 2370, y: 670 },
+      { id: 's14-s10', x: 2890, y: 445 },
+      { id: 's14-s11', x: 3170, y: 415 },
+      { id: 's14-s12', x: 3270, y: 415 },
+      { id: 's14-s13', x: 3590, y: 640 },
+    ],
+    checkpoints: [
+      { id: 's14-cp1', x: 1275, y: 750 },
+      { id: 's14-cp2', x: 2540, y: 690 },
+    ],
+    enemies: [
+      { id: 's14-e1', x: 640, y: 740, patrolMinX: 480, patrolMaxX: 790, affinity: 'solar', hp: 68 },
+      { id: 's14-e2', x: 1970, y: 700, patrolMinX: 1910, patrolMaxX: 2050, affinity: 'lunar', hp: 70, kind: 'chaser', flyAmp: 16 },
+      { id: 's14-e3', x: 3040, y: 640, patrolMinX: 2880, patrolMaxX: 3140, affinity: 'solar', hp: 70, kind: 'shooter', shootInterval: 2.5 },
+    ],
+    portal: {
+      x: 3665,
+      y: 620,
+      requiresGateId: 'gate-s14',
+    },
+    hints: [
+      { x: 250, text: 'เข้าวงแหวนวาร์ปสีฟ้าเพื่อวาร์ปขึ้นห้องผลึกด้านบน แล้วให้ LUNA เปิดสะพาน!' },
+      { x: 1500, text: 'SOLA เผาเถาวัลย์ด้านล่างและเหยียบเห็ดรับพรฟื้นฟูพลังชีวิตด้านบน!' },
+      { x: 2630, text: 'วาร์ปสีชมพูพา SOLA ขึ้นไปจุดเสาตะวัน ส่วน LUNA เหยียบเห็ดขึ้นจุดผลึกสีฟ้า!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 15 (ACT 14): TEMPEST SPIRE — MINI-BOSS 2 (Biome: skytemple)
+  // Boss: Ignis Tempest (Phoenix style) + Wind Updrafts + 3-tier Arena
+  // =========================================================================
+  {
+    id: 14,
+    stageNumber: 15,
+    name: 'Tempest Spire',
+    thaiName: 'หอคอยวายุอัคคี',
+    subtitle: 'ด่าน 15/20 — ปราบมินิบอสฟีนิกซ์วายุ "อิกนิส เทมเพสต์"',
+    biome: 'skytemple',
+    objective: 'ร่วมใจปราบ "อิกนิส เทมเพสต์" ด้วยกระแสลมและเห็ดเด้ง เพื่อเปิดประตูสู่วิหารเมฆา',
+    stageHints: [
+      'กระแสลมทั้งสองข้างและเห็ดเด้ง 3 จุดช่วยให้ขึ้นไปยืนแป้นชั้นสามยิงบอสได้ทันที!',
+      'อิกนิส เทมเพสต์จะยิงลูกพลังแบบเกลียวและพัดกระจาย ใช้ลมลอยหลบกลางอากาศได้',
+      'เมื่อบอสกางเกราะวายุตอนเลือด 50% ให้ SOLA จุดเสาซ้าย และ LUNA จุดผลึกขวาพร้อมกัน!',
+    ],
+    width: 1800,
+    height: 950,
+    spawns: {
+      sola: { x: 250, y: 730 },
+      luna: { x: 345, y: 730 },
+    },
+    waterfalls: [
+      { id: 's15-wf1', x: 200, y: 70, w: 140, h: 880 },
+      { id: 's15-wf2', x: 1460, y: 70, w: 140, h: 880 },
+    ],
+    platforms: [
+      { id: 's15-floor', x: 0, y: 780, w: 1800, h: 170, kind: 'sanctuary' },
+      { id: 's15-left-low', x: 170, y: 660, w: 230, h: 28, kind: 'sanctuary' },
+      { id: 's15-right-low', x: 1400, y: 660, w: 230, h: 28, kind: 'sanctuary' },
+      { id: 's15-left-high', x: 360, y: 490, w: 240, h: 28, kind: 'sanctuary' },
+      { id: 's15-right-high', x: 1200, y: 490, w: 240, h: 28, kind: 'sanctuary' },
+      { id: 's15-center', x: 750, y: 590, w: 300, h: 28, kind: 'sanctuary' },
+    ],
+    windZones: [
+      { id: 'w-s15-1', x: 55, y: 360, w: 110, h: 420, forceY: -1950, forceX: 40 },
+      { id: 'w-s15-2', x: 1635, y: 360, w: 110, h: 420, forceY: -1950, forceX: -40 },
+    ],
+    movingPlatforms: [],
+    mushrooms: [
+      { id: 'mush-s15-1', x: 470, y: 780, r: 28 },
+      { id: 'mush-s15-2', x: 1330, y: 780, r: 28 },
+      { id: 'mush-s15-3', x: 790, y: 780, r: 28 },
+    ],
+    briars: [],
+    totems: [
+      { id: 's15-totem-sun', kind: 'solar', x: 475, y: 432, linksTo: 'boss-shield', bossTotem: true },
+      { id: 's15-totem-moon', kind: 'lunar', x: 1325, y: 432, linksTo: 'boss-shield', bossTotem: true },
+    ],
+    bridges: [],
+    gates: [],
+    hazards: [
+      { id: 'abyss-s15', x: -200, y: 920, w: 2200, h: 110, kind: 'abyss' },
+    ],
+    shards: [
+      { id: 's15-s1', x: 250, y: 610 },
+      { id: 's15-s2', x: 340, y: 610 },
+      { id: 's15-s3', x: 430, y: 440 },
+      { id: 's15-s4', x: 530, y: 440 },
+      { id: 's15-s5', x: 830, y: 540 },
+      { id: 's15-s6', x: 970, y: 540 },
+      { id: 's15-s7', x: 1270, y: 440 },
+      { id: 's15-s8', x: 1370, y: 440 },
+      { id: 's15-s9', x: 1460, y: 610 },
+      { id: 's15-s10', x: 1550, y: 610 },
+    ],
+    checkpoints: [
+      { id: 's15-cp1', x: 900, y: 780 },
+    ],
+    enemies: [],
+    boss: {
+      name: 'Ignis Tempest',
+      thaiName: 'อิกนิส เทมเพสต์ — มินิบอสฟีนิกซ์วายุ',
+      x: 900,
+      y: 325,
+      maxHp: 300,
+      style: 'phoenix',
+      attackPattern: 'spiral',
+      isMiniBoss: true,
+      shieldThresholds: [0.5],
+      sunTotemId: 's15-totem-sun',
+      moonTotemId: 's15-totem-moon',
+    },
+    portal: {
+      x: 900,
+      y: 710,
+      requiresBossDefeated: true,
+    },
+    hints: [
+      { x: 260, text: 'เหยียบเห็ดกลางลานหรือใช้ลมริมหอคอย พุ่งขึ้นแป้นชั้นสามยิงฟีนิกซ์วายุ!' },
+      { x: 820, text: 'เมื่ออิกนิส เทมเพสต์กางเกราะ ให้จุดเสาซ้าย-ขวาพร้อมกันเพื่อทำลายเกราะ!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 16 (ACT 15): CLOUDWIND BRIDGES (Biome: skytemple)
+  // Mechanics: Wind Updrafts + Phase Platforms + Moving Platforms over Sky
+  // =========================================================================
+  {
+    id: 15,
+    stageNumber: 16,
+    name: 'Cloudwind Bridges',
+    thaiName: 'สะพานเมฆาสวรรค์',
+    subtitle: 'ด่าน 16/20 — ทะเลเมฆา ลมส่ง และแท่นแสงสลับจังหวะ',
+    biome: 'skytemple',
+    objective: 'โบยบินผ่านสะพานเมฆาด้วยกระแสลมและแท่นสลับเฟส มุ่งสู่หอนาฬิกา',
+    stageHints: [
+      'กระแสลมกลางทะเลเมฆพยุงตัวขึ้นสูงและพาข้ามเหวยาวได้สบาย',
+      'จับจังหวะแท่นสลับสีทอง-ฟ้าคู่กับแท่นลอยเคลื่อนที่เพื่อข้ามหุบเมฆ',
+      'อย่าลืมเก็บพรฟื้นพลังจากเสาตะวันบนแท่นเห็ดกลางทาง!',
+    ],
+    width: 3900,
+    height: 1020,
+    spawns: {
+      sola: { x: 120, y: 730 },
+      luna: { x: 210, y: 730 },
+    },
+    waterfalls: [
+      { id: 's16-wf1', x: 1490, y: 60, w: 200, h: 960 },
+      { id: 's16-wf2', x: 2910, y: 60, w: 195, h: 960 },
+    ],
+    platforms: [
+      { id: 's16-p0', x: 0, y: 780, w: 500, h: 240, kind: 'sanctuary' },
+      { id: 's16-p1', x: 1080, y: 710, w: 460, h: 310, kind: 'sanctuary' },
+      { id: 's16-p2', x: 1850, y: 690, w: 660, h: 330, kind: 'sanctuary' },
+      { id: 's16-p2-hi', x: 2050, y: 500, w: 240, h: 28, kind: 'sanctuary' },
+      { id: 's16-p3', x: 3120, y: 620, w: 780, h: 400, kind: 'sanctuary' },
+      { id: 's16-p3-mid', x: 3175, y: 525, w: 115, h: 26, kind: 'sanctuary' },
+      { id: 's16-p3-hi', x: 3255, y: 425, w: 220, h: 28, kind: 'sanctuary' },
+      { id: 's16-gate-pillar', x: 3550, y: 0, w: 140, h: 410, kind: 'stone' },
+    ],
+    phasePlatforms: [
+      { id: 'pp-s16-1', x: 560, y: 745, w: 150, h: 26, phase: 'solar', period: 4.4 },
+      { id: 'pp-s16-2', x: 860, y: 720, w: 150, h: 26, phase: 'lunar', period: 4.4 },
+      { id: 'pp-s16-3', x: 2590, y: 665, w: 155, h: 26, phase: 'solar', period: 4.4 },
+      { id: 'pp-s16-4', x: 2860, y: 640, w: 165, h: 26, phase: 'lunar', period: 4.4 },
+    ],
+    movingPlatforms: [],
+    windZones: [
+      { id: 'w-s16-1', x: 720, y: 420, w: 130, h: 520, forceY: -1900, forceX: 65 },
+      { id: 'w-s16-2', x: 2745, y: 380, w: 120, h: 540, forceY: -1950, forceX: 70 },
+    ],
+    mushrooms: [
+      { id: 'mush-s16-1', x: 2130, y: 690, r: 28 },
+      { id: 'mush-s16-2', x: 3365, y: 620, r: 28 },
+    ],
+    briars: [],
+    totems: [
+      { id: 'totem-s16-moon1', kind: 'lunar', x: 1480, y: 648, linksTo: 'bridge-s16-1' },
+      { id: 'totem-s16-sun-bless', kind: 'solar', x: 2170, y: 442, linksTo: 'blessing' },
+      { id: 'totem-s16-sun1', kind: 'solar', x: 3460, y: 562, linksTo: 'gate-s16' },
+      { id: 'totem-s16-moon2', kind: 'lunar', x: 3365, y: 365, linksTo: 'gate-s16' },
+    ],
+    bridges: [
+      { id: 'bridge-s16-1', x: 1530, y: 700, w: 330, h: 24, requiresTotemId: 'totem-s16-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s16',
+        x: 3595,
+        y: 410,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s16-sun1', 'totem-s16-moon2'],
+      },
+    ],
+    hazards: [
+      { id: 'abyss-s16', x: -200, y: 985, w: 4300, h: 120, kind: 'abyss' },
+      { id: 'beam-s16-1', x: 2350, y: 480, w: 22, h: 210, kind: 'pulseBeam', period: 3.4, offset: 0, activeRatio: 0.42 },
+    ],
+    shards: [
+      { id: 's16-s1', x: 330, y: 730 },
+      { id: 's16-s2', x: 635, y: 695 },
+      { id: 's16-s3', x: 785, y: 560 },
+      { id: 's16-s4', x: 935, y: 670 },
+      { id: 's16-s5', x: 1270, y: 660 },
+      { id: 's16-s6', x: 1690, y: 650 },
+      { id: 's16-s7', x: 2110, y: 450 },
+      { id: 's16-s8', x: 2230, y: 450 },
+      { id: 's16-s9', x: 2665, y: 615 },
+      { id: 's16-s10', x: 2805, y: 510 },
+      { id: 's16-s11', x: 2940, y: 590 },
+      { id: 's16-s12', x: 3315, y: 375 },
+      { id: 's16-s13', x: 3415, y: 375 },
+      { id: 's16-s14', x: 3730, y: 570 },
+    ],
+    checkpoints: [
+      { id: 's16-cp1', x: 1140, y: 710 },
+      { id: 's16-cp2', x: 1910, y: 690 },
+    ],
+    enemies: [
+      { id: 's16-e1', x: 1320, y: 660, patrolMinX: 1190, patrolMaxX: 1430, affinity: 'lunar', hp: 70, kind: 'chaser', flyAmp: 20 },
+      { id: 's16-e2', x: 1990, y: 640, patrolMinX: 1900, patrolMaxX: 2070, affinity: 'solar', hp: 72, kind: 'shooter', shootInterval: 2.5 },
+      { id: 's16-e3', x: 3250, y: 570, patrolMinX: 3160, patrolMaxX: 3310, affinity: 'lunar', hp: 72, kind: 'chaser', flyAmp: 16 },
+    ],
+    portal: {
+      x: 3810,
+      y: 550,
+      requiresGateId: 'gate-s16',
+    },
+    hints: [
+      { x: 430, text: 'สลับข้ามแท่นสีทอง-ฟ้าผสานกระแสลมกลางทะเลเมฆา!' },
+      { x: 1420, text: 'LUNA เสกสะพานแสง แล้วระวังเลเซอร์จังหวะตรงเกาะกลาง' },
+      { x: 3150, text: 'เหยียบเห็ดขึ้นจุดผลึกสีฟ้าเปิดประตูสู่หอนาฬิกาสุริยันจันทรา!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 17 (ACT 16): SUN-MOON CLOCKWORK (Biome: skytemple)
+  // Mechanics: Dual Teleporters + Lasers + 3-Totem Gate + Mixed Enemies
+  // =========================================================================
+  {
+    id: 16,
+    stageNumber: 17,
+    name: 'Sun-Moon Clockwork',
+    thaiName: 'หอนาฬิกาสุริยันจันทรา',
+    subtitle: 'ด่าน 17/20 — วาร์ปข้ามหอคอย เลเซอร์คู่ และผนึก 3 เสา',
+    biome: 'skytemple',
+    objective: 'ผสานวาร์ปมิติ 2 คู่ ฝ่าลำแสงนาฬิกา และปลดผนึก 3 เสาเพื่อเข้าสู่เขตเอกภพ',
+    stageHints: [
+      'หอนาฬิกามีวงแหวนวาร์ป 2 คู่ช่วยข้ามกำแพงเลเซอร์และขึ้นหอคอยสูงได้อย่างรวดเร็ว',
+      'ประตูท้ายด่านต้องจุดครบ 3 เสา (ตะวัน 2 ต้น + จันทรา 1 ต้น) มีเห็ดเด้งรองรับทั้งสองฝั่ง!',
+      'ศัตรูป้อมปืนและภูตโฉบทำงานร่วมกัน ใช้พลังที่ตรงแกนกลางเพื่อลดเวลาปะทะ',
+    ],
+    width: 3900,
+    height: 1040,
+    spawns: {
+      sola: { x: 120, y: 740 },
+      luna: { x: 210, y: 740 },
+    },
+    waterfalls: [
+      { id: 's17-wf1', x: 980, y: 60, w: 190, h: 980 },
+      { id: 's17-wf2', x: 2160, y: 60, w: 195, h: 980 },
+    ],
+    platforms: [
+      { id: 's17-p0', x: 0, y: 790, w: 880, h: 250, kind: 'sanctuary' },
+      { id: 's17-arch0', x: 430, y: 0, w: 155, h: 610, kind: 'stone' },
+      { id: 's17-p1', x: 1220, y: 740, w: 860, h: 300, kind: 'sanctuary' },
+      { id: 's17-p1-vault', x: 1380, y: 455, w: 460, h: 28, kind: 'sanctuary' },
+      { id: 's17-p2', x: 2420, y: 680, w: 560, h: 360, kind: 'sanctuary' },
+      { id: 's17-p3', x: 3090, y: 640, w: 810, h: 400, kind: 'sanctuary' },
+      { id: 's17-p3-left-hi', x: 3120, y: 445, w: 185, h: 28, kind: 'sanctuary' },
+      { id: 's17-p3-right-hi', x: 3340, y: 445, w: 185, h: 28, kind: 'sanctuary' },
+      { id: 's17-gate-pillar', x: 3565, y: 0, w: 140, h: 430, kind: 'stone' },
+    ],
+    teleporters: [
+      { id: 'tp-s17-1', ax: 1320, ay: 695, bx: 1450, by: 410, color: '#F59E0B' },
+      { id: 'tp-s17-2', ax: 2860, ay: 635, bx: 3170, by: 595, color: '#38BDF8' },
+    ],
+    movingPlatforms: [
+      { id: 'mp-s17-1', x: 2215, y: 710, w: 145, h: 26, dx: 0, dy: -65, speed: 1.15, phase: 0.5 },
+    ],
+    mushrooms: [
+      { id: 'mush-s17-1', x: 3210, y: 640, r: 28 },
+      { id: 'mush-s17-2', x: 3430, y: 640, r: 28 },
+    ],
+    briars: [
+      { id: 'briar-s17-1', x: 485, y: 610, w: 48, h: 180 },
+    ],
+    totems: [
+      { id: 'totem-s17-moon1', kind: 'lunar', x: 820, y: 728, linksTo: 'bridge-s17-1' },
+      { id: 'totem-s17-sun-bless', kind: 'solar', x: 1620, y: 397, linksTo: 'blessing' },
+      { id: 'totem-s17-sun1', kind: 'solar', x: 3210, y: 387, linksTo: 'gate-s17' },
+      { id: 'totem-s17-moon2', kind: 'lunar', x: 3430, y: 385, linksTo: 'gate-s17' },
+      { id: 'totem-s17-sun2', kind: 'solar', x: 3500, y: 582, linksTo: 'gate-s17' },
+    ],
+    bridges: [
+      { id: 'bridge-s17-1', x: 870, y: 765, w: 360, h: 24, requiresTotemId: 'totem-s17-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s17',
+        x: 3610,
+        y: 430,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s17-sun1', 'totem-s17-moon2', 'totem-s17-sun2'],
+      },
+    ],
+    hazards: [
+      { id: 'abyss-s17', x: -200, y: 1005, w: 4300, h: 120, kind: 'abyss' },
+      { id: 'beam-s17-1', x: 1620, y: 530, w: 22, h: 210, kind: 'pulseBeam', period: 3.3, offset: 0, activeRatio: 0.44 },
+      { id: 'beam-s17-2', x: 1840, y: 530, w: 22, h: 210, kind: 'pulseBeam', period: 3.3, offset: 1.65, activeRatio: 0.44 },
+      { id: 'spike-s17-1', x: 2620, y: 662, w: 72, h: 18, kind: 'spikes' },
+    ],
+    shards: [
+      { id: 's17-s1', x: 320, y: 740 },
+      { id: 's17-s2', x: 675, y: 740 },
+      { id: 's17-s3', x: 1020, y: 715 },
+      { id: 's17-s4', x: 1540, y: 405 },
+      { id: 's17-s5', x: 1700, y: 405 },
+      { id: 's17-s6', x: 1730, y: 690 },
+      { id: 's17-s7', x: 2285, y: 600 },
+      { id: 's17-s8', x: 2520, y: 630 },
+      { id: 's17-s9', x: 2770, y: 630 },
+      { id: 's17-s10', x: 3175, y: 395 },
+      { id: 's17-s11', x: 3255, y: 395 },
+      { id: 's17-s12', x: 3395, y: 395 },
+      { id: 's17-s13', x: 3475, y: 395 },
+      { id: 's17-s14', x: 3735, y: 590 },
+    ],
+    checkpoints: [
+      { id: 's17-cp1', x: 1265, y: 740 },
+      { id: 's17-cp2', x: 2475, y: 680 },
+    ],
+    enemies: [
+      { id: 's17-e1', x: 690, y: 740, patrolMinX: 590, patrolMaxX: 780, affinity: 'lunar', hp: 72, kind: 'chaser', flyAmp: 18 },
+      { id: 's17-e2', x: 1960, y: 690, patrolMinX: 1890, patrolMaxX: 2040, affinity: 'solar', hp: 74, kind: 'shooter', shootInterval: 2.4 },
+      { id: 's17-e3', x: 2770, y: 630, patrolMinX: 2710, patrolMaxX: 2820, affinity: 'lunar', hp: 74, kind: 'shooter', shootInterval: 2.4 },
+    ],
+    portal: {
+      x: 3810,
+      y: 570,
+      requiresGateId: 'gate-s17',
+    },
+    hints: [
+      { x: 360, text: 'SOLA เผาเถาวัลย์เงา แล้วให้ LUNA จุดผลึกสีฟ้าเปิดสะพานข้ามหอคอย!' },
+      { x: 1275, text: 'เข้าวาร์ปสีทองขึ้นชั้นบนหลบเลเซอร์คู่และรับพรฟื้นฟูพลังชีวิต!' },
+      { x: 3110, text: 'จุดผนึกครบ 3 เสา (ตะวัน 2 + จันทรา 1) เพื่อเปิดประตูสู่เอกภพ!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 18 (ACT 17): STARLIGHT DRIFT (Biome: cosmos)
+  // New Mechanics: Low-Gravity Cosmic Zones!
+  // =========================================================================
+  {
+    id: 17,
+    stageNumber: 18,
+    name: 'Starlight Drift',
+    thaiName: 'ธาราแห่งดวงดาว',
+    subtitle: 'ด่าน 18/20 — โซนไร้แรงโน้มถ่วงกลางเอกภพเนบิวลา',
+    biome: 'cosmos',
+    objective: 'ลอยตัวข้ามเกาะดวงดาวในโซนแรงโน้มถ่วงต่ำ หลบภูตอวกาศ และเปิดประตูมิติ',
+    stageHints: [
+      'พื้นที่สีม่วงเรืองแสงคือ "โซนแรงโน้มถ่วงต่ำ" — กระโดดได้สูงและลอยตัวกลางอากาศได้นานขึ้นเกือบ 2 เท่า!',
+      'ใช้แรงโน้มถ่วงต่ำควบคู่กับแท่นสลับเฟสเพื่อร่อนข้ามห้วงอวกาศได้อย่างนุ่มนวล',
+      'ภูตอวกาศจะบินโฉบขึ้น-ลง รอจังหวะให้อยู่ระดับเดียวกับตัวแล้วยิงธาตุที่แพ้ทาง!',
+    ],
+    width: 3900,
+    height: 1040,
+    spawns: {
+      sola: { x: 120, y: 740 },
+      luna: { x: 210, y: 740 },
+    },
+    waterfalls: [],
+    platforms: [
+      { id: 's18-p0', x: 0, y: 790, w: 540, h: 250, kind: 'sanctuary' },
+      { id: 's18-p1', x: 1120, y: 700, w: 660, h: 340, kind: 'sanctuary' },
+      { id: 's18-p1-hi', x: 1280, y: 500, w: 230, h: 28, kind: 'sanctuary' },
+      { id: 's18-p2', x: 2240, y: 660, w: 600, h: 380, kind: 'sanctuary' },
+      { id: 's18-p3', x: 3180, y: 620, w: 720, h: 420, kind: 'sanctuary' },
+      { id: 's18-p3-hi', x: 3250, y: 425, w: 220, h: 28, kind: 'sanctuary' },
+      { id: 's18-gate-pillar', x: 3550, y: 0, w: 140, h: 410, kind: 'stone' },
+    ],
+    gravityZones: [
+      { id: 'gz-s18-1', x: 480, y: 180, w: 700, h: 760, gravityScale: 0.52 },
+      { id: 'gz-s18-2', x: 1760, y: 160, w: 560, h: 780, gravityScale: 0.52 },
+      { id: 'gz-s18-3', x: 2780, y: 160, w: 460, h: 780, gravityScale: 0.52 },
+    ],
+    phasePlatforms: [
+      { id: 'pp-s18-1', x: 640, y: 730, w: 160, h: 26, phase: 'solar', period: 4.6 },
+      { id: 'pp-s18-2', x: 890, y: 690, w: 160, h: 26, phase: 'lunar', period: 4.6 },
+      { id: 'pp-s18-3', x: 2920, y: 645, w: 175, h: 26, phase: 'solar', period: 4.6 },
+    ],
+    movingPlatforms: [],
+    mushrooms: [
+      { id: 'mush-s18-1', x: 1350, y: 700, r: 28 },
+      { id: 'mush-s18-2', x: 3360, y: 620, r: 28 },
+    ],
+    briars: [],
+    totems: [
+      { id: 'totem-s18-moon1', kind: 'lunar', x: 1720, y: 638, linksTo: 'bridge-s18-1' },
+      { id: 'totem-s18-sun-bless', kind: 'solar', x: 1395, y: 442, linksTo: 'blessing' },
+      { id: 'totem-s18-sun1', kind: 'solar', x: 3455, y: 562, linksTo: 'gate-s18' },
+      { id: 'totem-s18-moon2', kind: 'lunar', x: 3360, y: 365, linksTo: 'gate-s18' },
+    ],
+    bridges: [
+      { id: 'bridge-s18-1', x: 1780, y: 685, w: 470, h: 24, requiresTotemId: 'totem-s18-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s18',
+        x: 3595,
+        y: 410,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s18-sun1', 'totem-s18-moon2'],
+      },
+    ],
+    hazards: [
+      { id: 'abyss-s18', x: -200, y: 1005, w: 4300, h: 120, kind: 'abyss' },
+      { id: 'beam-s18-1', x: 2540, y: 450, w: 22, h: 210, kind: 'pulseBeam', period: 3.2, offset: 0.5, activeRatio: 0.42 },
+    ],
+    shards: [
+      { id: 's18-s1', x: 330, y: 740 },
+      { id: 's18-s2', x: 720, y: 615 },
+      { id: 's18-s3', x: 970, y: 570 },
+      { id: 's18-s4', x: 1340, y: 450 },
+      { id: 's18-s5', x: 1450, y: 450 },
+      { id: 's18-s6', x: 1940, y: 580 },
+      { id: 's18-s7', x: 2090, y: 580 },
+      { id: 's18-s8', x: 2380, y: 610 },
+      { id: 's18-s9', x: 2700, y: 610 },
+      { id: 's18-s10', x: 3005, y: 545 },
+      { id: 's18-s11', x: 3310, y: 375 },
+      { id: 's18-s12', x: 3410, y: 375 },
+      { id: 's18-s13', x: 3730, y: 570 },
+    ],
+    checkpoints: [
+      { id: 's18-cp1', x: 1180, y: 700 },
+      { id: 's18-cp2', x: 2300, y: 660 },
+    ],
+    enemies: [
+      { id: 's18-e1', x: 1580, y: 650, patrolMinX: 1470, patrolMaxX: 1680, affinity: 'solar', hp: 76, kind: 'chaser', flyAmp: 26 },
+      { id: 's18-e2', x: 2420, y: 610, patrolMinX: 2340, patrolMaxX: 2500, affinity: 'lunar', hp: 76, kind: 'chaser', flyAmp: 24 },
+      { id: 's18-e3', x: 2730, y: 610, patrolMinX: 2610, patrolMaxX: 2800, affinity: 'solar', hp: 78, kind: 'shooter', shootInterval: 2.3 },
+    ],
+    portal: {
+      x: 3810,
+      y: 550,
+      requiresGateId: 'gate-s18',
+    },
+    hints: [
+      { x: 430, text: 'เข้าสู่โซนแรงโน้มถ่วงต่ำ! กดกระโดดแล้วลอยตัวร่อนข้ามห้วงอวกาศ!' },
+      { x: 1660, text: 'LUNA เสกสะพานแสง หรือลอยตัวกลางโซนแรงโน้มถ่วงต่ำข้ามไปก็ได้!' },
+      { x: 3190, text: 'จุดทั้งสองเสาหน้าประตูเพื่อเข้าสู่เขาวงกตเนบิวลา ด่าน 19!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 19 (ACT 18): ASTRAL LABYRINTH (Biome: cosmos)
+  // Grand Gauntlet combining all new mechanics before Final Boss Stage 20
+  // =========================================================================
+  {
+    id: 18,
+    stageNumber: 19,
+    name: 'Astral Labyrinth',
+    thaiName: 'เขาวงกตเนบิวลา',
+    subtitle: 'ด่าน 19/20 — บททดสอบรวมทุกพลังก่อนศึกสุดท้าย',
+    biome: 'cosmos',
+    objective: 'ผสานทุกทักษะ—วาร์ปมิติ ลมส่ง แรงโน้มถ่วงต่ำ แท่นสลับเฟส—ปลดผนึก 3 เสาสู่วิหารจักรวาล',
+    stageHints: [
+      'ด่านนี้รวมเมคานิกใหม่ทั้งหมด: วาร์ปมิติ ลมส่ง แรงโน้มถ่วงต่ำ แท่นสลับเฟส และเลเซอร์จังหวะ!',
+      'เก็บพรฟื้นพลังจากเสาตะวันบนแท่นเห็ดกลางด่านเพื่อเติมเลือดก่อนปะทะผู้คุ้มกัน',
+      'ผ่านด่านนี้แล้วคือศึกตัดสินกับ "เอเธอเรียน — จักรพรรดิแห่งเอกภพ" ในด่าน 20!',
+    ],
+    width: 4000,
+    height: 1050,
+    spawns: {
+      sola: { x: 120, y: 740 },
+      luna: { x: 210, y: 740 },
+    },
+    waterfalls: [],
+    platforms: [
+      { id: 's19-p0', x: 0, y: 790, w: 680, h: 260, kind: 'sanctuary' },
+      { id: 's19-arch0', x: 370, y: 0, w: 155, h: 610, kind: 'stone' },
+      { id: 's19-p1', x: 1220, y: 730, w: 720, h: 320, kind: 'sanctuary' },
+      { id: 's19-p1-hi', x: 1410, y: 535, w: 240, h: 28, kind: 'sanctuary' },
+      { id: 's19-p2', x: 2360, y: 670, w: 620, h: 380, kind: 'sanctuary' },
+      { id: 's19-p3', x: 3180, y: 630, w: 820, h: 420, kind: 'sanctuary' },
+      { id: 's19-p3-left-hi', x: 3210, y: 435, w: 185, h: 28, kind: 'sanctuary' },
+      { id: 's19-p3-right-hi', x: 3440, y: 435, w: 185, h: 28, kind: 'sanctuary' },
+      { id: 's19-gate-pillar', x: 3670, y: 0, w: 140, h: 420, kind: 'stone' },
+    ],
+    gravityZones: [
+      { id: 'gz-s19-1', x: 1920, y: 170, w: 480, h: 780, gravityScale: 0.52 },
+    ],
+    windZones: [
+      { id: 'w-s19-1', x: 960, y: 390, w: 180, h: 560, forceY: -1950, forceX: 85 },
+    ],
+    phasePlatforms: [
+      { id: 'pp-s19-1', x: 740, y: 760, w: 170, h: 26, phase: 'solar', period: 4.2 },
+      { id: 'pp-s19-2', x: 2055, y: 700, w: 175, h: 26, phase: 'lunar', period: 4.2 },
+    ],
+    teleporters: [
+      { id: 'tp-s19-1', ax: 2900, ay: 625, bx: 3240, by: 585, color: '#C084FC' },
+    ],
+    movingPlatforms: [],
+    mushrooms: [
+      { id: 'mush-s19-1', x: 1480, y: 730, r: 28 },
+      { id: 'mush-s19-2', x: 3300, y: 630, r: 28 },
+      { id: 'mush-s19-3', x: 3530, y: 630, r: 28 },
+    ],
+    briars: [
+      { id: 'briar-s19-1', x: 425, y: 610, w: 48, h: 180 },
+    ],
+    totems: [
+      { id: 'totem-s19-moon1', kind: 'lunar', x: 1885, y: 668, linksTo: 'bridge-s19-1' },
+      { id: 'totem-s19-sun-bless', kind: 'solar', x: 1530, y: 477, linksTo: 'blessing' },
+      { id: 'totem-s19-sun1', kind: 'solar', x: 3300, y: 377, linksTo: 'gate-s19' },
+      { id: 'totem-s19-moon2', kind: 'lunar', x: 3530, y: 375, linksTo: 'gate-s19' },
+      { id: 'totem-s19-sun2', kind: 'solar', x: 3600, y: 572, linksTo: 'gate-s19' },
+    ],
+    bridges: [
+      { id: 'bridge-s19-1', x: 1930, y: 705, w: 440, h: 24, requiresTotemId: 'totem-s19-moon1' },
+    ],
+    gates: [
+      {
+        id: 'gate-s19',
+        x: 3715,
+        y: 420,
+        w: 54,
+        h: 210,
+        requiresTotemIds: ['totem-s19-sun1', 'totem-s19-moon2', 'totem-s19-sun2'],
+      },
+    ],
+    hazards: [
+      { id: 'abyss-s19', x: -200, y: 1015, w: 4400, h: 120, kind: 'abyss' },
+      { id: 'beam-s19-1', x: 1690, y: 520, w: 22, h: 210, kind: 'pulseBeam', period: 3.1, offset: 0, activeRatio: 0.44 },
+      { id: 'beam-s19-2', x: 2630, y: 460, w: 22, h: 210, kind: 'pulseBeam', period: 3.1, offset: 1.4, activeRatio: 0.44 },
+      { id: 'spike-s19-1', x: 2490, y: 652, w: 72, h: 18, kind: 'spikes' },
+    ],
+    shards: [
+      { id: 's19-s1', x: 290, y: 740 },
+      { id: 's19-s2', x: 825, y: 705 },
+      { id: 's19-s3', x: 1050, y: 550 },
+      { id: 's19-s4', x: 1470, y: 485 },
+      { id: 's19-s5', x: 1590, y: 485 },
+      { id: 's19-s6', x: 2145, y: 600 },
+      { id: 's19-s7', x: 2440, y: 620 },
+      { id: 's19-s8', x: 2770, y: 620 },
+      { id: 's19-s9', x: 3260, y: 385 },
+      { id: 's19-s10', x: 3340, y: 385 },
+      { id: 's19-s11', x: 3490, y: 385 },
+      { id: 's19-s12', x: 3570, y: 385 },
+      { id: 's19-s13', x: 3835, y: 580 },
+    ],
+    checkpoints: [
+      { id: 's19-cp1', x: 1275, y: 730 },
+      { id: 's19-cp2', x: 2415, y: 670 },
+    ],
+    enemies: [
+      { id: 's19-e1', x: 1350, y: 680, patrolMinX: 1265, patrolMaxX: 1425, affinity: 'lunar', hp: 78, kind: 'chaser', flyAmp: 22 },
+      { id: 's19-e2', x: 1800, y: 680, patrolMinX: 1735, patrolMaxX: 1855, affinity: 'solar', hp: 78, kind: 'shooter', shootInterval: 2.3 },
+      { id: 's19-e3', x: 2775, y: 620, patrolMinX: 2685, patrolMaxX: 2855, affinity: 'lunar', hp: 80, kind: 'shooter', shootInterval: 2.2 },
+    ],
+    portal: {
+      x: 3910,
+      y: 560,
+      requiresGateId: 'gate-s19',
+    },
+    hints: [
+      { x: 320, text: 'SOLA เผาเถาวัลย์ แล้วก้าวข้ามแท่นสีทองเข้าสู่กระแสลมพุ่งข้ามห้วงดาว!' },
+      { x: 1800, text: 'ข้ามโซนแรงโน้มถ่วงต่ำแล้วใช้วาร์ปสีม่วงเข้าสู่ลานประตูสุดท้าย!' },
+      { x: 3220, text: 'ปลดผนึก 3 เสา (ตะวัน 2 + จันทรา 1) เพื่อเข้าสู่ศึกตัดสินด่าน 20!' },
+    ],
+  },
+
+  // =========================================================================
+  // STAGE 20 (ACT 19): THRONE OF AETHERION — FINAL BOSS (Biome: cosmos)
+  // Boss: Aetherion (Cosmic Emperor, 3 phases, radial+fan attacks)
+  // Arena: 3 tiers + Center Low-Gravity + Side Teleporters + 3 Mushrooms!
+  // =========================================================================
+  {
+    id: 19,
+    stageNumber: 20,
+    name: 'Throne of Aetherion',
+    thaiName: 'บัลลังก์แห่งเอกภพ',
+    subtitle: 'ด่าน 20/20 — ศึกตัดสินจักรพรรดิแห่งเอกภพ "เอเธอเรียน"',
+    biome: 'cosmos',
+    objective: 'ร่วมใจปราบบอสใหญ่สุด "เอเธอเรียน" คืนความสมดุลแห่งแสงตะวันและจันทราแก่ทั้งเอกภพ!',
+    stageHints: [
+      'กลางลานเป็นโซนแรงโน้มถ่วงต่ำ ช่วยให้ลอยตัวหลบฝนดาวตกและยิงเอเธอเรียนได้ง่ายขึ้น!',
+      'วงแหวนวาร์ปซ้าย-ขวาช่วยสลับฝั่งได้ทันที และเห็ดเด้ง 3 จุดส่งขึ้นแป้นชั้นสามได้ตรงๆ!',
+      'บอสจะกางเกราะเอกภพ 2 รอบ (66% และ 33%): ให้ SOLA จุดเสาซ้าย และ LUNA จุดผลึกขวาพร้อมกัน!',
+    ],
+    width: 1800,
+    height: 950,
+    spawns: {
+      sola: { x: 260, y: 730 },
+      luna: { x: 360, y: 730 },
+    },
+    waterfalls: [],
+    platforms: [
+      { id: 's20-floor', x: 0, y: 780, w: 1800, h: 170, kind: 'sanctuary' },
+      { id: 's20-left-low', x: 165, y: 660, w: 235, h: 28, kind: 'sanctuary' },
+      { id: 's20-right-low', x: 1400, y: 660, w: 235, h: 28, kind: 'sanctuary' },
+      { id: 's20-left-high', x: 350, y: 490, w: 250, h: 28, kind: 'sanctuary' },
+      { id: 's20-right-high', x: 1200, y: 490, w: 250, h: 28, kind: 'sanctuary' },
+      { id: 's20-center', x: 745, y: 590, w: 310, h: 28, kind: 'sanctuary' },
+    ],
+    gravityZones: [
+      { id: 'gz-s20-center', x: 640, y: 150, w: 520, h: 630, gravityScale: 0.56 },
+    ],
+    teleporters: [
+      { id: 'tp-s20-1', ax: 120, ay: 735, bx: 1680, by: 735, color: '#E879F9' },
+    ],
+    movingPlatforms: [],
+    mushrooms: [
+      { id: 'mush-s20-1', x: 470, y: 780, r: 28 },
+      { id: 'mush-s20-2', x: 1330, y: 780, r: 28 },
+      { id: 'mush-s20-3', x: 790, y: 780, r: 28 },
+    ],
+    briars: [],
+    totems: [
+      { id: 's20-totem-sun', kind: 'solar', x: 460, y: 432, linksTo: 'boss-shield', bossTotem: true },
+      { id: 's20-totem-moon', kind: 'lunar', x: 1340, y: 432, linksTo: 'boss-shield', bossTotem: true },
+    ],
+    bridges: [],
+    gates: [],
+    hazards: [
+      { id: 'abyss-s20', x: -200, y: 920, w: 2200, h: 120, kind: 'abyss' },
+    ],
+    shards: [
+      { id: 's20-s1', x: 245, y: 610 },
+      { id: 's20-s2', x: 335, y: 610 },
+      { id: 's20-s3', x: 420, y: 440 },
+      { id: 's20-s4', x: 520, y: 440 },
+      { id: 's20-s5', x: 830, y: 540 },
+      { id: 's20-s6', x: 970, y: 540 },
+      { id: 's20-s7', x: 1280, y: 440 },
+      { id: 's20-s8', x: 1380, y: 440 },
+      { id: 's20-s9', x: 1465, y: 610 },
+      { id: 's20-s10', x: 1555, y: 610 },
+    ],
+    checkpoints: [
+      { id: 's20-cp1', x: 900, y: 780 },
+    ],
+    enemies: [],
+    boss: {
+      name: 'Aetherion',
+      thaiName: 'เอเธอเรียน — จักรพรรดิแห่งเอกภพ',
+      x: 900,
+      y: 320,
+      maxHp: 460,
+      style: 'cosmic',
+      attackPattern: 'cosmic',
+      isMiniBoss: false,
+      shieldThresholds: [0.66, 0.33],
+      sunTotemId: 's20-totem-sun',
+      moonTotemId: 's20-totem-moon',
+    },
+    portal: {
+      x: 900,
+      y: 710,
+      requiresBossDefeated: true,
+    },
+    hints: [
+      { x: 260, text: 'ใช้โซนแรงโน้มถ่วงต่ำกลางลานและเห็ดเด้งขึ้นแป้นชั้นสามเพื่อระดมยิงเอเธอเรียน!' },
+      { x: 820, text: 'เมื่อเกราะเอกภพเปิด ให้จุดเสาตะวัน (ซ้าย) และผลึกจันทรา (ขวา) พร้อมกัน!' },
+    ],
+  },
 ];
 
 /**
@@ -1053,4 +2141,34 @@ export function evaluateMovingPlatform(mp, timeSec) {
     w: mp.w,
     h: mp.h,
   };
+}
+
+/**
+ * Deterministic evaluation of a Sun/Moon phase platform at serverTime (seconds).
+ * Returns { active, warning } where warning is true shortly before toggling.
+ */
+export function evaluatePhasePlatform(pp, timeSec) {
+  const period = pp.period || 4.6;
+  const half = period * 0.5;
+  const t = ((timeSec % period) + period) % period;
+  const isSolarTurn = t < half;
+  const active = pp.phase === 'solar' ? isSolarTurn : !isSolarTurn;
+  const timeToFlip = isSolarTurn ? half - t : period - t;
+  const warning = timeToFlip < 0.7;
+  return { active, warning, timeToFlip };
+}
+
+/**
+ * Deterministic evaluation of a timed pulse laser hazard at serverTime (seconds).
+ * Returns { active, telegraph } where telegraph warns 0.65s before firing.
+ */
+export function evaluatePulseBeam(beam, timeSec) {
+  const period = beam.period || 3.5;
+  const activeRatio = beam.activeRatio ?? 0.42;
+  const offset = beam.offset || 0;
+  const t = (((timeSec + offset) % period) + period) % period;
+  const activeDur = period * activeRatio;
+  const active = t < activeDur;
+  const telegraph = !active && period - t < 0.65;
+  return { active, telegraph };
 }

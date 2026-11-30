@@ -169,12 +169,11 @@ describe('Co-op WorldSimulation mechanics', () => {
     assert.equal(isPortalUnlocked(world), true);
   });
 
-  it('runs Stage 10 Final Boss 3-phase transitions, Eclipse Shield break, and Victory', () => {
+  it('Stage 10 Boss (Umbra Noctis) runs 3-phase shield break and unlocks portal to Stage 11', () => {
     const world = createWorldState(9, null, 0);
     const events = [];
     assert.ok(world.boss);
     assert.equal(world.boss.phase, 1);
-    assert.equal(world.boss.isMiniBoss, false);
 
     // Reduce boss HP below 66% to trigger Phase 2 + Eclipse Shield
     world.boss.hp = Math.round(world.boss.maxHp * 0.66) + 5;
@@ -192,19 +191,49 @@ describe('Co-op WorldSimulation mechanics', () => {
     assert.ok(world.boss.stunTimer > 0);
     assert.ok(events.some((e) => e.type === 'boss_shield_broken'));
 
-    // Defeat final boss -> victory
+    // Defeat Stage 10 boss -> unlocks portal to Stage 11 (not final victory)
+    world.boss.hp = 10;
+    castPower(world, 'sola', world.boss.x - 35, world.boss.y, 1, 10);
+    for (let i = 0; i < 12; i++) stepWorld(world, 0.05, (e) => events.push(e));
+    assert.equal(world.boss.alive, false);
+    assert.equal(world.victory, false);
+    assert.equal(isPortalUnlocked(world), true);
+    assert.ok(events.some((e) => e.type === 'boss_defeated'));
+  });
+
+  it('Stage 20 Final Boss (Aetherion) runs cosmic phases, shield break, and triggers Victory', () => {
+    const world = createWorldState(19, null, 0);
+    const events = [];
+    assert.ok(world.boss);
+    assert.equal(world.boss.style, 'cosmic');
+    assert.equal(world.boss.isMiniBoss, false);
+
+    // Trigger shield at 66%
+    world.boss.hp = Math.round(world.boss.maxHp * 0.66) + 5;
+    castPower(world, 'sola', world.boss.x - 40, world.boss.y, 1, 1);
+    for (let i = 0; i < 12; i++) stepWorld(world, 0.05, (e) => events.push(e));
+    assert.equal(world.boss.shielded, true);
+
+    // Ignite Stage 20 totems (460,432 and 1340,432)
+    castPower(world, 'sola', 410, 432, 1, 5);
+    castPower(world, 'luna', 1290, 432, 1, 5);
+    for (let i = 0; i < 15; i++) stepWorld(world, 0.05, (e) => events.push(e));
+    assert.equal(world.boss.shielded, false);
+    assert.ok(world.boss.stunTimer > 0);
+
+    // Defeat Aetherion -> Victory!
     world.boss.hp = 10;
     castPower(world, 'sola', world.boss.x - 35, world.boss.y, 1, 10);
     for (let i = 0; i < 12; i++) stepWorld(world, 0.05, (e) => events.push(e));
     assert.equal(world.boss.alive, false);
     assert.equal(world.victory, true);
-    assert.ok(events.some((e) => e.type === 'boss_defeated'));
+    assert.ok(events.some((e) => e.type === 'boss_defeated' && e.isFinalBoss === true));
   });
 });
 
-describe('Level integrity validation across all 10 Stages', () => {
+describe('Level integrity validation across all 20 Stages', () => {
   it('verifies spawn safety, hints/objectives, valid totem/gate references, and bounds', () => {
-    assert.equal(ACTS.length, 10);
+    assert.equal(ACTS.length, 20);
     for (const act of ACTS) {
       assert.ok(act.objective && act.objective.length > 5, `Stage ${act.id} missing objective`);
       assert.ok(Array.isArray(act.stageHints) && act.stageHints.length >= 3, `Stage ${act.id} needs >= 3 stageHints`);

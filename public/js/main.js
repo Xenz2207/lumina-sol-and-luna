@@ -194,13 +194,13 @@ const TUTORIAL_SLIDES = [
       </ul>`,
   },
   {
-    title: '4/4 · ตะลุย 10 ด่าน & ปุ่มคำใบ้',
+    title: '4/4 · ตะลุย 20 ด่าน & เมคานิกใหม่สุดมันส์',
     html: `
-      <h3>5 ดินแดนเรืองแสง & บอส 2 ระดับ</h3>
+      <h3>9 ดินแดนเรืองแสง · บอส 4 ระดับ · กลไกใหม่ครบเครื่อง</h3>
       <ul>
-        <li>มีทั้งหมด <strong>10 ด่าน</strong>: ป่าหิ่งห้อย, ยอดไม้แสงเหนือ (มินิบอสด่าน 5), ถ้ำผลึก, ซากวิหาร, และศึกตัดสินบอสใหญ่ในด่าน 10</li>
-        <li>ติดตรงไหนกดปุ่ม <span class="tut-pill-sola">💡 คำใบ้</span> มุมขวาบน (หรือกด <code>I</code>) เพื่อดูเป้าหมายและคำใบ้เฉพาะด่านนั้นได้ตลอด!</li>
-        <li>เมื่อเจอบอส ให้ดู<strong>สีแกนกลาง</strong>เพื่อยิงธาตุที่แพ้ และจุดเสาซ้าย-ขวาพร้อมกันเมื่อบอสกางเกราะ</li>
+        <li>ผจญภัยทั้งหมด <strong>20 ด่าน</strong>: ป่าหิ่งห้อย, ยอดไม้, ถ้ำผลึก, วิหาร, <strong>ภูเขาไฟสุริยะ, หุบเขาน้ำแข็ง, วิหารเมฆา และเอกภพแห่งดวงดาว!</strong></li>
+        <li>พบกลไกใหม่: <span class="tut-pill-mint">กระแสลมส่ง</span>, <span class="tut-pill-sola">แท่นสลับเฟสทอง-ฟ้า</span>, <span class="tut-pill-luna">วงแหวนวาร์ปมิติ</span>, ลานน้ำแข็งลื่น, เลเซอร์จังหวะ และโซนแรงโน้มถ่วงต่ำ</li>
+        <li>ติดตรงไหนกดปุ่ม <span class="tut-pill-sola">💡 คำใบ้</span> (หรือ <code>I</code>) เพื่อดูเป้าหมายและคำใบ้เฉพาะด่านนั้นได้ตลอด!</li>
       </ul>`,
   },
 ];
@@ -271,7 +271,7 @@ function setupActEntities(worldObj, rawPositions = null) {
 
 function showActCurtain(actIndex) {
   const level = ACTS[actIndex];
-  ui.curtainTitle.textContent = `ด่าน ${actIndex + 1}/10 · ${level.thaiName}`;
+  ui.curtainTitle.textContent = `ด่าน ${actIndex + 1}/${ACTS.length} · ${level.thaiName}`;
   ui.curtainSubtitle.textContent = level.objective || level.subtitle;
   ui.actCurtain.classList.remove('hidden');
   audio.playStageStart();
@@ -601,10 +601,10 @@ function handleWorldEvent(ev) {
       particles.emitExplosion(ev.x, ev.y, '#FFB347', 45, 320);
       particles.emitExplosion(ev.x, ev.y, '#6EE7FF', 35, 250);
       renderer.addShake(16);
-      if (ev.isMiniBoss) {
-        showToast('พิชิตวิญญาณวายุเงาสำเร็จ! ประตูมิติกลางลานเปิดออกแล้ว!');
+      if (ev.isFinalBoss) {
+        showToast(`พิชิต ${ev.bossName || 'จักรพรรดิแห่งเอกภพ'} สำเร็จ! คืนแสงสว่างแก่เอกภพแล้ว!`);
       } else {
-        showToast('พิชิตอัมบรา นอคทิส สำเร็จ!');
+        showToast(`พิชิต ${ev.bossName || 'บอส'} สำเร็จ! ประตูมิติกลางลานเปิดออกแล้ว!`);
       }
       break;
 
@@ -1160,6 +1160,11 @@ function applyPlayerEvents(player, events) {
     renderer.triggerMushroomBounce(events.bouncedMushroomId);
     audio.playBounceMushroom();
     particles.emitExplosion(player.x, player.y + 18, '#3CE6B5', 14, 150);
+  }
+  if (events.teleported) {
+    audio.playTeleport();
+    particles.emitRing(events.teleported.fromX, events.teleported.fromY, 55, events.teleported.color, 0.45, 3);
+    particles.emitExplosion(events.teleported.toX, events.teleported.toY, events.teleported.color, 18, 175);
   }
   if (events.partnerBoosted) {
     audio.playPartnerBoost();

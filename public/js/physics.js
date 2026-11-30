@@ -1,5 +1,9 @@
 import { PHYSICS, INVULN_DURATION } from '../../shared/constants.js';
-import { evaluateMovingPlatform } from '../../shared/levels.js';
+import {
+  evaluateMovingPlatform,
+  evaluatePhasePlatform,
+  evaluatePulseBeam,
+} from '../../shared/levels.js';
 
 export function createPlayerEntity(role, spawn) {
   return {
@@ -15,6 +19,9 @@ export function createPlayerEntity(role, spawn) {
     doubleJumpAvailable: true,
     boostLaunched: false,
     invulnTimer: 0,
+    teleportCooldown: 0,
+    inWind: false,
+    inLowGravity: false,
     footstepTimer: 0,
     squashX: 1,
     squashY: 1,
@@ -37,6 +44,13 @@ function getSolidRects(level, worldState, timeSec) {
   for (const mp of level.movingPlatforms || []) {
     const pos = evaluateMovingPlatform(mp, timeSec);
     solids.push({ x: pos.x, y: pos.y, w: pos.w, h: pos.h, surface: 'crystal', id: mp.id, moving: true, oneWay: true });
+  }
+
+  for (const pp of level.phasePlatforms || []) {
+    const st = evaluatePhasePlatform(pp, timeSec);
+    if (st.active) {
+      solids.push({ x: pp.x, y: pp.y, w: pp.w, h: pp.h, surface: pp.phase, id: pp.id, oneWay: true });
+    }
   }
 
   for (const b of level.bridges || []) {
@@ -86,6 +100,7 @@ export function stepPlayerPhysics(player, input, level, worldState, partner, dt,
     landIntensity: 0,
     footstep: false,
     bouncedMushroomId: null,
+    teleported: null,
     partnerBoosted: false,
     damaged: false,
     collectedShards: [],
@@ -96,6 +111,7 @@ export function stepPlayerPhysics(player, input, level, worldState, partner, dt,
   player.squashX += (1 - player.squashX) * Math.min(1, dt * 14);
   player.squashY += (1 - player.squashY) * Math.min(1, dt * 14);
   if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+  if (player.teleportCooldown > 0) player.teleportCooldown = Math.max(0, player.teleportCooldown - dt);
 
   const isSpirit = Boolean(worldState.playersSpirit[player.role]);
   const solids = getSolidRects(level, worldState, timeSec);
@@ -129,18 +145,19 @@ export function stepPlayerPhysics(player, input, level, worldState, partner, dt,
     return events;
   }
 
-  // Horizontal movement
-  const targetVx = input.moveX * PHYSICS.MOVE_SPEED;
+  // Horizontal movement (ice surfaces have lower friction for playful sliding)
+  const onIce = player.grounded && player.surfaceType === 'ice';
+  const targetVx = input.moveX * (onIce ? PHYSICS.MOVE_SPEED * 1.12 : PHYSICS.MOVE_SPEED);
   if (Math.abs(input.moveX) > 0.05) {
     player.facing = input.moveX < 0 ? -1 : 1;
-    const accel = player.grounded ? PHYSICS.ACCEL_GROUND : PHYSICS.ACCEL_AIR;
+    const accel = player.grounded ? (onIce ? PHYSICS.ACCEL_GROUND * 0.34 : PHYSICS.ACCEL_GROUND) : PHYSICS.ACCEL_AIR;
     if (player.vx < targetVx) {
       player.vx = Math.min(targetVx, player.vx + accel * dt);
     } else if (player.vx > targetVx) {
       player.vx = Math.max(targetVx, player.vx - accel * dt);
     }
   } else {
-    const decel = player.grounded ? PHYSICS.DECEL_GROUND : PHYSICS.DECEL_AIR;
+    const decel = player.grounded ? (onIce ? PHYSICS.DECEL_GROUND * 0.14 : PHYSICS.DECEL_GROUND) : PHYSICS.DECEL_AIR;
     if (player.vx > 0) player.vx = Math.max(0, player.vx - decel * dt);
     else if (player.vx < 0) player.vx = Math.min(0, player.vx + decel * dt);
   }
@@ -185,8 +202,38 @@ export function stepPlayerPhysics(player, input, level, worldState, partner, dt,
     player.vy *= Math.pow(0.45, dt * 10);
   }
 
-  // Gravity
-  player.vy = Math.min(PHYSICS.MAX_FALL_SPEED, player.vy + PHYSICS.GRAVITY * dt);
+  // Low-Gravity Cosmic Zones & Wind Updrafts
+  let gravityScale = 1.0;
+  player.inLowGravity = false;
+  for (const gz of level.gravityZones || []) {
+    if (player.x >= gz.x && player.x <= gz.x + gz.w && player.y >= gz.y && player.y <= gz.y + gz.h) {
+      gravityScale = Math.min(gravityScale, gz.gravityScale ?? 0.55);
+      player.inLowGravity = true;
+    }
+  }
+
+  player.inWind = false;
+  for (const wz of level.windZones || []) {
+    if (player.x >= wz.x && player.x <= wz.x + wz.w && player.y >= wz.y && player.y <= wz.y + wz.h) {
+      player.inWind = true;
+      if (player.vy > 80) {
+        player.vy *= Math.pow(0.18, dt * 10);
+      }
+      const liftAccel = (wz.forceY ?? -1950) * 0.62;
+      player.vy = Math.max(-520, player.vy + liftAccel * dt);
+      if (wz.forceX) {
+        player.vx = Math.max(-380, Math.min(380, player.vx + wz.forceX * dt));
+      }
+      player.doubleJumpAvailable = true;
+      player.boostLaunched = true;
+    }
+  }
+
+  // Gravity (suppressed while inside an active updraft wind column)
+  const maxFall = player.inLowGravity ? PHYSICS.MAX_FALL_SPEED * 0.65 : PHYSICS.MAX_FALL_SPEED;
+  if (!player.inWind) {
+    player.vy = Math.min(maxFall, player.vy + PHYSICS.GRAVITY * gravityScale * dt);
+  }
   if (player.vy >= 0) {
     player.boostLaunched = false;
   }
@@ -301,6 +348,35 @@ export function stepPlayerPhysics(player, input, level, worldState, partner, dt,
     }
   }
 
+  // Paired Teleporter Portals
+  if (player.teleportCooldown <= 0) {
+    for (const tp of level.teleporters || []) {
+      const distA = Math.hypot(player.x - tp.ax, player.y - tp.ay);
+      const distB = Math.hypot(player.x - tp.bx, player.y - tp.by);
+      if (distA < 32) {
+        const fromX = player.x;
+        const fromY = player.y;
+        player.x = tp.bx;
+        player.y = tp.by - 4;
+        player.vy = Math.min(player.vy, -140);
+        player.doubleJumpAvailable = true;
+        player.teleportCooldown = 1.1;
+        events.teleported = { id: tp.id, fromX, fromY, toX: player.x, toY: player.y, color: tp.color || '#6EE7FF' };
+        break;
+      } else if (distB < 32) {
+        const fromX = player.x;
+        const fromY = player.y;
+        player.x = tp.ax;
+        player.y = tp.ay - 4;
+        player.vy = Math.min(player.vy, -140);
+        player.doubleJumpAvailable = true;
+        player.teleportCooldown = 1.1;
+        events.teleported = { id: tp.id, fromX, fromY, toX: player.x, toY: player.y, color: tp.color || '#6EE7FF' };
+        break;
+      }
+    }
+  }
+
   // Spirit Shards pickup
   for (const shard of level.shards || []) {
     if (worldState.collectedShards.has(shard.id)) continue;
@@ -317,19 +393,53 @@ export function stepPlayerPhysics(player, input, level, worldState, partner, dt,
     }
   }
 
-  // Enemy, Boss Orb & Abyss hazard checks
+  // Falling must recover even during invulnerability, before the player escapes the hazard.
+  const fellOutOfWorld = player.y - halfH > level.height;
+  const fellIntoHazard = (level.hazards || []).some((h) =>
+    h.kind !== 'pulseBeam' && h.kind !== 'spikes' &&
+    rectsOverlap(player.x - halfW, player.y - halfH, PHYSICS.PLAYER_W, PHYSICS.PLAYER_H, h.x, h.y, h.w, h.h)
+  );
+  if (fellOutOfWorld || fellIntoHazard) {
+    const safe = findSafeRespawn(player, level, worldState, partner);
+    player.x = safe.x;
+    player.y = safe.y;
+    player.vx = 0;
+    player.vy = 0;
+    player.grounded = false;
+    player.ridingPlatformId = null;
+    player.prevPlatformPos = null;
+    player.doubleJumpAvailable = true;
+    player.boostLaunched = false;
+    player.coyoteTimer = 0;
+    player.jumpBufferTimer = 0;
+    events.damaged = player.invulnTimer <= 0;
+    player.invulnTimer = Math.max(player.invulnTimer, INVULN_DURATION);
+  }
+
+  // Enemy, Boss Orb, spikes and pulse beams respect damage invulnerability.
   if (player.invulnTimer <= 0) {
     let hitHazard = false;
 
     for (const h of level.hazards || []) {
-      if (rectsOverlap(player.x - halfW, player.y - halfH, PHYSICS.PLAYER_W, PHYSICS.PLAYER_H, h.x, h.y, h.w, h.h)) {
-        hitHazard = true;
-        const safe = findSafeRespawn(player, level, worldState, partner);
-        player.x = safe.x;
-        player.y = safe.y;
-        player.vx = 0;
-        player.vy = 0;
-        break;
+      if (h.kind === 'pulseBeam') {
+        const beamState = evaluatePulseBeam(h, timeSec);
+        if (!beamState.active) continue;
+        if (rectsOverlap(player.x - halfW, player.y - halfH, PHYSICS.PLAYER_W, PHYSICS.PLAYER_H, h.x, h.y, h.w, h.h)) {
+          hitHazard = true;
+          player.vy = -320;
+          player.vx = (player.x < h.x + h.w * 0.5 ? -1 : 1) * 240;
+          break;
+        }
+        continue;
+      }
+      if (h.kind === 'spikes') {
+        if (rectsOverlap(player.x - halfW + 4, player.y - halfH + 4, PHYSICS.PLAYER_W - 8, PHYSICS.PLAYER_H - 4, h.x, h.y, h.w, h.h)) {
+          hitHazard = true;
+          player.vy = -420;
+          player.vx = -player.facing * 180;
+          break;
+        }
+        continue;
       }
     }
 
@@ -446,7 +556,8 @@ export function computeAiCompanionInput(ai, human, level, worldState, aiState, d
       } else if (worldState.litTotems.has(t.id)) {
         continue;
       }
-      if (Math.hypot(t.x - ai.x, t.y - ai.y) < 420) {
+      const detectRange = t.bossTotem ? 2000 : 420;
+      if (Math.hypot(t.x - ai.x, t.y - ai.y) < detectRange) {
         shootTarget = { x: t.x, y: t.y };
         targetX = t.x < ai.x ? t.x + 95 : t.x - 95;
         targetY = t.y;

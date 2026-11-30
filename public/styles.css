@@ -681,6 +681,66 @@ button:active {
   font-weight: 600;
 }
 
+/* Larger thumb targets on touch tablets, in both portrait and landscape. */
+@media (min-width: 768px) and (min-height: 500px) and (any-pointer: coarse) {
+  .touch-controls {
+    padding: 0 max(28px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
+  }
+
+  .joy-zone {
+    width: 210px;
+    height: 164px;
+  }
+
+  .joy-track {
+    width: 174px;
+    height: 80px;
+  }
+
+  .joy-knob {
+    width: 68px;
+    height: 68px;
+  }
+
+  .action-pad {
+    width: 300px;
+    height: 220px;
+  }
+
+  .touch-btn {
+    font-size: 1rem;
+  }
+
+  .btn-jump {
+    right: 0;
+    bottom: 8px;
+    width: 108px;
+    height: 108px;
+  }
+
+  .btn-power {
+    right: 124px;
+    bottom: 4px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .btn-harmony {
+    right: 120px;
+    bottom: 124px;
+    width: 84px;
+    height: 84px;
+    font-size: 0.95rem;
+  }
+
+  .btn-sub {
+    right: 12px;
+    bottom: 132px;
+    width: 78px;
+    height: 78px;
+  }
+}
+
 @media (max-width: 640px) {
   .roles-grid {
     grid-template-columns: 1fr;
